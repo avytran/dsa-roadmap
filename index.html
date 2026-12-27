@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Roadmap — Java · LeetCode</title>
+<style>
+:root{--bg:#f6f8fc;--panel:#fff;--ink:#172033;--muted:#68758b;--line:#e5eaf2;--blue:#3867d6;--blue2:#eaf0ff;--green:#16865b;--amber:#b7791f;--purple:#7956c8;--shadow:0 8px 28px rgba(24,39,75,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:#111b30;color:#eaf0ff;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-weight:800;font-size:18px;letter-spacing:-.4px;margin:0 8px 4px}.brand small{display:block;color:#98a8c5;font-size:11px;font-weight:500;letter-spacing:1.2px;margin-top:3px}.side p{color:#9cabc4;font-size:12px;margin:14px 8px}.nav{display:grid;gap:5px;margin-top:18px}.nav button{background:transparent;border:0;color:#cbd5e8;text-align:left;padding:9px 10px;border-radius:9px;font-size:12px}.nav button:hover,.nav button.active{background:#243452;color:white}.nav .phase{color:#7f95b9;text-transform:uppercase;font-size:10px;letter-spacing:1px;margin:13px 8px 3px}.main{min-width:0;padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.eyebrow{color:var(--blue);font-weight:750;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.top h1{font-size:clamp(27px,4vw,40px);letter-spacing:-1.5px;line-height:1.12;margin:8px 0}.sub{color:var(--muted);max-width:720px}.pill{display:inline-flex;align-items:center;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:750;background:#edf1f7;color:#526078}.pill.must{background:#e5f6ee;color:#08784b}.pill.should{background:#fff3dc;color:#98600c}.pill.optional{background:#f0eaff;color:#6943ae}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:24px 0}.stat,.panel,.topic,.phasebox{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:15px 17px}.stat b{font-size:25px;display:block;letter-spacing:-1px}.stat span{color:var(--muted);font-size:11px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.search{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:white}.filter{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:#44516a}.progress{height:7px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:9px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#3c70e4,#28a879);width:0}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:30px 0 13px;gap:15px}.sectionhead h2{font-size:21px;letter-spacing:-.5px;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.phasegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.phasebox{padding:16px}.phasebox h3{font-size:14px;margin:0 0 5px}.phasebox p{font-size:12px;color:var(--muted);margin:0}.topics{display:grid;gap:12px}.topic{overflow:hidden}.topichead{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer}.num{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:var(--blue2);color:var(--blue);font-weight:800;flex-shrink:0}.topicname{flex:1;min-width:0}.topicname h3{margin:0;font-size:15px}.topicname p{margin:2px 0 0;color:var(--muted);font-size:11px}.topicmeta{display:flex;align-items:center;gap:8px}.topicbody{border-top:1px solid var(--line);padding:16px 18px 18px;display:none}.topic.open .topicbody{display:block}.theory{background:#f6f8fc;border-radius:11px;padding:13px 15px;margin-bottom:13px}.theory b{display:block;margin-bottom:4px}.theory p{margin:0;color:#536078;font-size:12px}.patterns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.pattern{border:1px solid var(--line);border-radius:11px;padding:12px;background:white;cursor:pointer;text-align:left;transition:.15s}.pattern:hover{border-color:#9bb5f4;transform:translateY(-1px)}.patterntop{display:flex;justify-content:space-between;gap:8px}.pattern h4{margin:0;font-size:12px}.pattern p{font-size:11px;color:var(--muted);margin:6px 0}.problem{font-size:11px;color:#3c5b9f;font-weight:650}.done{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;margin-top:8px}.done input{accent-color:var(--green)}.detail{margin-top:14px;border:1px solid #dce5f7;background:#f8faff;border-radius:12px;padding:14px;display:none}.detail.show{display:block}.detail h4{margin:0 0 7px}.detail p{margin:5px 0;color:#526078;font-size:12px}.detail ul{margin:5px 0;padding-left:18px;color:#526078;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{border:0;border-radius:9px;padding:8px 12px;background:var(--blue);color:white;font-weight:700;font-size:12px}.btn.ghost{background:#edf1f8;color:#42516b}.demo{margin-top:34px}.demoGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.demoCard{padding:18px}.demoCard h3{margin:0 0 5px;font-size:16px}.demoCard p{color:var(--muted);font-size:12px;margin:0 0 12px}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.controls input{width:100px;padding:8px;border:1px solid var(--line);border-radius:8px}.viz{background:#f6f8fc;border-radius:10px;padding:13px;min-height:90px}.array{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.cell{width:36px;height:36px;border-radius:8px;background:#e7edf7;display:grid;place-items:center;font-weight:750;position:relative}.cell.active{background:#dce8ff;color:#1d55bb;outline:2px solid #7da2f5}.cell.hit{background:#d9f5e8;color:#08784b}.cell.dim{opacity:.35}.log{font:12px/1.5 ui-monospace,monospace;color:#47556c;white-space:pre-wrap;margin-top:8px}.demoTabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.demoTabs button{border:1px solid var(--line);background:white;padding:7px 10px;border-radius:20px;font-size:11px}.demoTabs button.active{background:var(--blue2);border-color:#b7c9f7;color:#2457b8}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checkitem{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;font-size:12px}.checkitem input{accent-color:var(--green);margin-right:7px}.footer{color:var(--muted);font-size:11px;margin-top:35px;border-top:1px solid var(--line);padding-top:15px}.empty{padding:30px;text-align:center;color:var(--muted)}@media(max-width:850px){.app{grid-template-columns:1fr}.side{position:relative;height:auto;padding:13px}.nav{display:flex;overflow:auto}.nav .phase{display:none}.nav button{white-space:nowrap}.main{padding:22px 15px}.stats{grid-template-columns:repeat(2,1fr)}.phasegrid,.demoGrid,.patterns{grid-template-columns:1fr}.topicmeta{display:none}}@media print{.side,.toolbar,.demo,.actions{display:none!important}.app{display:block}.main{padding:0}.topicbody{display:block!important}.topic{break-inside:avoid;box-shadow:none}}
+
+.allLabToolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(300px,2.2fr);gap:16px;align-items:start;margin:14px 0;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.allLabToolbar label{display:grid;gap:6px;font-size:11px;font-weight:750;color:#526078}
+.allLabToolbar select,.allLabToolbar textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px;color:var(--ink);font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+.allLabToolbar .actions{grid-column:1/-1;margin:0}
+.allLabMeta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.allLabMeta .panel{padding:14px}
+.allLabMeta small{display:block;font-size:9px;letter-spacing:1px;color:var(--blue);font-weight:800;margin-bottom:5px}
+.allLabMeta b{font-size:13px}
+.allLabMeta p{font-size:11px;color:var(--muted);margin:5px 0 0}
+#allLabVisual{min-height:160px}
+.labArray{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.labCell{min-width:38px;padding:9px 7px;border:1px solid #dce4f2;border-radius:8px;background:#f7f9fd;text-align:center;font-weight:750;position:relative}
+.labCell.active{background:#e8efff;border-color:#7798eb;color:#244fae}
+.labCell.done{background:#e7f7ef;border-color:#8ed0ae;color:#08784b}
+.labCell.dim{opacity:.35}
+.labCell small{display:block;font-size:9px;font-weight:500;color:#65728a}
+.labKV{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.labKV span{background:#f1f4f9;border-radius:7px;padding:6px 9px;font-size:11px}
+.labTree{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.labNode{border:1px solid #b8c8e7;background:#f4f7ff;border-radius:9px;padding:8px 11px;font-weight:700}
+.labStep{padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;white-space:pre-wrap}
+.labFootnote{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:800px){.allLabToolbar,.allLabMeta{grid-template-columns:1fr}.allLabToolbar .actions{grid-column:auto}}
+
+
+/* ===== CSS cho Pattern Playground Tiles (Sửa lỗi hiển thị) ===== */
+.rvPill {
+  display: inline-block;
+  font-weight: 800;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.rvSection {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 10px 0 6px;
+}
+.rvTiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.rvTile {
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.rvTile strong {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #edf1f7;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+.rvTile small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Trạng thái nổi bật cho con trỏ L / R / Focus / Done / Muted */
+.rvTile.left strong,
+.rvTile.right strong,
+.rvTile.focus strong {
+  background: #e8f0ff;
+  color: #1d55bb;
+  border-color: #7da2f5;
+  box-shadow: 0 2px 8px rgba(56, 103, 214, 0.15);
+}
+.rvTile.left small,
+.rvTile.right small,
+.rvTile.focus small {
+  color: #1d55bb;
+}
+.rvTile.done strong {
+  background: #e7f7ef;
+  color: #08784b;
+  border-color: #8ed0ae;
+}
+.rvTile.muted strong {
+  opacity: 0.35;
+}
+
+/* Hiển thị ma trận (Grid DP) */
+.rvMatrix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rvStepCaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* Bố cục cho các ô nhập liệu (Input fields) */
+.labFields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.labField {
+  flex: 1;
+  min-width: 140px;
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 750;
+  color: #526078;
+}
+.labField input,
+.labField textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px 10px;
+  color: var(--ink);
+  font: 12px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.labField small {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 10px;
+}
+#allLabError {
+  color: #c53030;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+
+/* ===== Cân đối layout Topic & Input params ===== */
+.allLabToolbar select,
+.labField input,
+.labField textarea {
+  height: 40px;
+  min-height: 40px;
+  padding: 8px 11px;
+  resize: vertical;
+}
+.labField textarea[rows="3"] {
+  height: 68px;
+}
+#allLabAdvanced {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+}
+#allLabAdvanced summary {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 6px;
+}
+.allLabToolbar .actions {
+  padding-top: 4px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand">DSA / ROADMAP <small>JAVA · LEETCODE · INTERVIEW</small></div>
+ <p>Học theo pattern, hiểu bản chất, luyện biến thể.</p>
+ <nav class="nav" id="nav">
+  <div class="phase">Overview</div><button class="active" data-go="overview">Tổng quan</button>
+  <div class="phase">Learning phases</div>
+  <button data-go="phase0">0 · Foundations</button><button data-go="phase1">1 · Linear patterns</button><button data-go="phase2">2 · Data structures</button><button data-go="phase3">3 · Recursion & Graphs</button><button data-go="phase4">4 · Optimization</button><button data-go="phase5">5 · Specialized</button><button data-go="phase6">6 · Interview practice</button>
+  <div class="phase">Interactive lab</div><button data-go="lab">Pattern playground</button>
+</nav>
+</aside>
+<main class="main">
+<section id="overview">
+ <div class="top"><div><div class="eyebrow">Complete learning map</div><h1>Full DSA Roadmap</h1><div class="sub">Từ Foundations đến Advanced — mỗi topic được chia thành sub-pattern, theory, bài Core và bài luyện thêm. Dành cho Java và LeetCode.</div></div><span class="pill">Offline · Single HTML</span></div>
+ <div class="stats"><div class="stat"><b>7</b><span>Learning phases</span></div><div class="stat"><b id="topicCount">25</b><span>Topics / modules</span></div><div class="stat"><b id="patternCount">—</b><span>Sub-patterns</span></div><div class="stat"><b id="doneCount">0</b><span>Patterns completed</span><div class="progress"><i id="overallProgress"></i></div></div></div>
+ <div class="sectionhead"><div><h2>Roadmap structure</h2><p>Chọn một phase để xem các topic bên dưới.</p></div></div>
+ <div class="phasegrid" id="phaseCards"></div>
+ <div class="toolbar"><input class="search" id="search" placeholder="Tìm topic, sub-pattern hoặc LeetCode problem…"><select class="filter" id="priority"><option value="all">All priorities</option><option value="Must">Must-know</option><option value="Should">Should-know</option><option value="Optional">Optional</option></select><button class="filter" id="expandAll">Mở tất cả</button><button class="filter" id="collapseAll">Thu gọn</button></div>
+</section>
+<section id="roadmap"><div class="sectionhead"><div><h2 id="listTitle">All topics</h2><p id="listSub">Bấm vào topic để mở theory và sub-pattern. Chọn sub-pattern để xem chi tiết.</p></div></div><div class="topics" id="topics"></div></section>
+<section class="demo" id="lab">
+ <div class="sectionhead"><div><div class="eyebrow">Learn by doing</div><h2>Interactive Pattern Playground</h2><p>Chọn bất kỳ topic nào trong roadmap, chỉnh input mẫu, chạy từng bước và xem invariant, recognition cues, complexity cùng kết quả.</p></div></div>
+ <div class="demoTabs" id="unifiedTabs"><button data-lab="two">Two Pointers</button><button data-lab="window">Sliding Window</button><button data-lab="prefix">Prefix Sum</button><button data-lab="binary">Binary Search</button><button data-lab="stack">Monotonic Stack</button><button data-lab="dp1">1D DP</button><button data-lab="all">All 22 topics ↓</button></div><div class="allLabToolbar">
+  <label>Topic <select id="allLabTopic"></select></label>
+  <div class="labInputBox"><div id="allLabFields"></div><details id="allLabAdvanced"><summary>Chế độ nâng cao: JSON</summary><label>JSON <textarea id="allLabInput" rows="5" spellcheck="false"></textarea></label></details><div id="allLabError" role="alert"></div></div>
+  <div class="actions"><button class="btn" id="allLabRun">Run / Apply input</button><button class="btn ghost" id="allLabReset">Reset sample</button></div>
+ </div>
+ <div class="allLabMeta">
+  <div class="panel"><small>CONCEPT</small><b id="allLabConcept"></b><p id="allLabCue"></p></div>
+  <div class="panel"><small>INVARIANT / KEY IDEA (Bất biến / Ý tưởng cốt lõi)</small><b id="allLabInvariant"></b><p id="allLabComplexity"></p></div>
+ </div>
+ <div class="demoGrid">
+  <div class="panel demoCard"><h3 id="allLabTitle">Choose a topic</h3><p id="allLabDesc"></p><div class="viz" id="allLabVisual" class="richVisual"></div><div class="actions"><button class="btn" id="allLabNext">Next step</button><button class="btn" id="allLabAll">Run all</button><button class="btn ghost" id="allLabPrev">Previous</button></div></div>
+  <div class="panel demoCard"><h3>Step-by-step trace</h3><p id="allLabStepLabel">Step 0</p><div class="log" id="allLabTrace">Chọn topic và nhấn Run.</div><div class="finalCompact"><b>Final result</b><div id="allLabResult">—</div></div><details class="labJava"><summary>Java implementation notes</summary><div id="allLabJava"></div></details></div>
+ </div>
+ <p class="labFootnote">Mỗi topic có ví dụ riêng. Dùng các trường nhập trực quan hoặc mở chế độ JSON nâng cao.</p>
+</section>
+
+<section id="method">
+ <div class="sectionhead"><div><h2>Study workflow cho mỗi sub-pattern</h2><p>Chỉ chuyển tiếp khi đã hiểu cách nhận diện và giải thích được thuật toán.</p></div></div>
+ <div class="panel" style="padding:17px"><div class="checklist">
+ <label class="checkitem"><input type="checkbox">1. Theory — concept, intuition, invariant</label><label class="checkitem"><input type="checkbox">2. Recognition — dấu hiệu nhận biết pattern</label>
+ <label class="checkitem"><input type="checkbox">3. Brute force — cách đơn giản và hạn chế</label><label class="checkitem"><input type="checkbox">4. Optimization — vì sao cải thiện complexity</label>
+ <label class="checkitem"><input type="checkbox">5. Visualization — trace từng bước</label><label class="checkitem"><input type="checkbox">6. Java — tự implement, TC / SC</label>
+ <label class="checkitem"><input type="checkbox">7. Practice — Core rồi Additional</label><label class="checkitem"><input type="checkbox">8. Review — edge cases và pattern gần giống</label>
+ </div></div>
+</section>
+<div class="footer">Progress được lưu cục bộ trên trình duyệt của bạn (localStorage). File hoạt động offline; không cần cài thư viện ngoài. LeetCode problem IDs có thể mở bằng cách tìm theo số bài trên LeetCode.</div>
+</main></div>
+<script>
+const P=[
+{phase:0,name:"Foundations",desc:"Complexity Analysis · Java DSA Toolkit"},
+{phase:1,name:"Linear Structures & Fundamental Patterns",desc:"Arrays · Two Pointers · Sliding Window · Prefix Sum · Stack · Binary Search · Sorting"},
+{phase:2,name:"Core Data Structures",desc:"Linked List · Trees · Heap · Tries · Intervals"},
+{phase:3,name:"Recursive Search & Graphs",desc:"Recursion · Backtracking · Graph DFS/BFS · Advanced Graphs"},
+{phase:4,name:"Optimization & Algorithmic Paradigms",desc:"Greedy · Dynamic Programming"},
+{phase:5,name:"Specialized & Supplemental Patterns",desc:"Bit Manipulation · Math · String Algorithms · Design DS"},
+{phase:6,name:"Mixed Practice & Interview Preparation",desc:"Mixed Easy/Medium/Hard · Timed Practice · Mock Interview"}
+];
+const T=[
+[0,"Complexity Analysis","Big-O mô tả tốc độ tăng khi input tăng; phân tích số phép toán và bộ nhớ phụ trợ.",[
+["Big-O / Time & Space","Must","Đếm số thao tác theo n; phân biệt input space và auxiliary space.","1. Two Sum (brute force)","217. Contains Duplicate; 704. Binary Search"],
+["Nested Loops","Must","Không mặc định nested loops là O(n²); xét số lần lặp thực tế và phụ thuộc giữa các vòng.","15. 3Sum","Phân tích nested loop có break;  brute force Two Sum"],
+["Logarithmic Complexity","Must","Khi mỗi bước giảm search space theo tỷ lệ cố định, thường là một nửa.","704. Binary Search","35. Search Insert Position; 69. Sqrt(x)"],
+["Recursion Complexity","Must","Phân tích độ sâu, số nhánh và recurrence của recursive calls.","509. Fibonacci Number","70. Climbing Stairs; 104. Maximum Depth"],
+["Amortized Analysis","Should","Đánh giá chi phí trung bình trên chuỗi thao tác; ví dụ dynamic array resize.","ArrayList add","Phân tích dynamic array append; Stack push/pop"]
+]],
+[0,"Java DSA Toolkit","Nắm API và đặc tính cấu trúc dữ liệu Java để chọn đúng công cụ, không cần học hết Java trước khi làm LeetCode.",[
+["Array / ArrayList","Must","Array có kích thước cố định; ArrayList tự mở rộng, truy cập index O(1).","26. Remove Duplicates from Sorted Array","1929. Concatenation of Array; 27. Remove Element"],
+["String / StringBuilder","Must","String immutable; StringBuilder phù hợp khi nối/sửa chuỗi nhiều lần.","344. Reverse String","151. Reverse Words in a String; 443. String Compression"],
+["HashMap / HashSet","Must","HashMap lưu key-value; HashSet lưu unique values; lookup trung bình O(1).","1. Two Sum","217. Contains Duplicate; 242. Valid Anagram"],
+["Stack / Deque / Queue","Must","Stack LIFO, Queue FIFO, Deque thao tác hai đầu.","20. Valid Parentheses","155. Min Stack; 933. Number of Recent Calls"],
+["PriorityQueue","Must","Java mặc định Min Heap; custom Comparator để đổi thứ tự.","703. Kth Largest Element in a Stream","215. Kth Largest Element; 973. K Closest Points"],
+["Comparator / Collections","Should","Custom ordering, sorting và utility methods.","56. Merge Intervals","937. Reorder Data in Log Files; 179. Largest Number"],
+["Primitive / Wrapper / References","Should","Boxing/unboxing, nullability và Java pass-by-value với object reference.","Java implementation drills","So sánh int/Integer; aliasing và mutation"]
+]],
+[1,"Arrays & Hashing","Array truy cập index O(1); hashing hỗ trợ lookup trung bình O(1). Chọn key sao cho truy vấn cần thiết trở nên nhanh.",[
+["Hash Set","Must","Dùng membership lookup để phát hiện duplicate hoặc kiểm tra đã gặp phần tử chưa.","217. Contains Duplicate","349. Intersection of Two Arrays; 202. Happy Number"],
+["Frequency Counting","Must","Map value → count; dùng để so sánh phân bố ký tự/phần tử.","242. Valid Anagram","383. Ransom Note; 387. First Unique Character; 169. Majority Element"],
+["HashMap / Complement","Must","Lưu phần tử đã thấy để tìm complement thay vì duyệt mọi cặp.","1. Two Sum","205. Isomorphic Strings; 290. Word Pattern; 219. Contains Duplicate II"],
+["Grouping by Key","Must","Tạo canonical key để gom các phần tử tương đương vào cùng nhóm.","49. Group Anagrams","451. Sort Characters By Frequency; 249. Group Shifted Strings"],
+["Frequency + Heap","Should","Đếm trước, sau đó dùng heap để lấy Top K phần tử.","347. Top K Frequent Elements","692. Top K Frequent Words; 451. Sort Characters By Frequency"],
+["Prefix / Suffix","Must","Precompute thông tin hai phía để không phải tính lại nhiều lần.","238. Product of Array Except Self","724. Find Pivot Index; 303. Range Sum Query"],
+["Constraint Validation","Should","Dùng Set/Map để kiểm tra uniqueness và điều kiện hợp lệ.","36. Valid Sudoku","205. Isomorphic Strings; 290. Word Pattern"],
+["Hash-based Sequence","Must","Bắt đầu mở rộng sequence từ phần tử không có predecessor; tránh duyệt lại.","128. Longest Consecutive Sequence","659. Split Array into Consecutive Subsequences"]
+]],
+[1,"Two Pointers","Hai pointer loại bỏ các khả năng không cần xét. Mỗi lần di chuyển phải có lý do dựa trên thứ tự hoặc invariant.",[
+["Opposite Direction","Must","Hai pointer bắt đầu ở hai đầu và tiến vào giữa; hợp với palindrome và sorted array.","125. Valid Palindrome","344. Reverse String; 167. Two Sum II; 977. Squares of a Sorted Array"],
+["Sorted Array","Must","Tận dụng thứ tự để quyết định tăng left hay giảm right.","167. Two Sum II","15. 3Sum; 16. 3Sum Closest; 18. 4Sum"],
+["Sorting + Two Pointers","Must","Sort trước để khai thác thứ tự và xử lý duplicate có kiểm soát.","15. 3Sum","18. 4Sum; 611. Valid Triangle Number"],
+["Greedy Pointer Movement","Must","Di chuyển pointer dựa trên việc lựa chọn nào có khả năng cải thiện kết quả.","11. Container With Most Water","42. Trapping Rain Water; 881. Boats to Save People"],
+["Two-pointer Optimization","Should","Chứng minh vùng bị loại bỏ không thể chứa đáp án tốt hơn.","42. Trapping Rain Water","407. Trapping Rain Water II"],
+["Same Direction / Read-Write","Must","Slow pointer ghi vị trí hợp lệ; fast pointer đọc và tìm phần tử tiếp theo.","26. Remove Duplicates from Sorted Array","27. Remove Element; 283. Move Zeroes; 80. Remove Duplicates II"]
+]],
+[1,"Sliding Window","Duy trì một đoạn liên tục [left,right]. Expand để thêm phần tử, shrink để khôi phục điều kiện; invariant là điều kiện window cần giữ.",[
+["Running Minimum / One-pass","Must","Duy trì best-so-far khi duyệt một lần; không nhất thiết cần hai đầu window.","121. Best Time to Buy and Sell Stock","53. Maximum Subarray; 643. Maximum Average Subarray I"],
+["Variable Window","Must","Mở rộng right, khi vi phạm điều kiện thì tăng left đến khi hợp lệ.","3. Longest Substring Without Repeating Characters","209. Minimum Size Subarray Sum; 904. Fruit Into Baskets; 1004. Max Consecutive Ones III"],
+["Window + Frequency","Must","Frequency map/array theo dõi số lần xuất hiện trong window.","424. Longest Repeating Character Replacement","438. Find All Anagrams; 567. Permutation in String"],
+["Fixed Window","Must","Giữ kích thước k; thêm phần tử mới và loại phần tử cũ.","567. Permutation in String","438. Find All Anagrams; 643. Maximum Average Subarray I"],
+["Minimum Valid Window","Should","Mở rộng đến khi đủ điều kiện, sau đó shrink để tìm đoạn ngắn nhất.","76. Minimum Window Substring","727. Minimum Window Subsequence"]
+]],
+[1,"Prefix Sum & Difference Arrays","Prefix sum biến range sum thành phép trừ hai prefix. HashMap có thể đếm prefix cần thiết; difference array tối ưu cập nhật range.",[
+["Basic Prefix Sum","Must","prefix[i] lưu tổng trước index i; sum(l,r)=prefix[r+1]-prefix[l].","303. Range Sum Query – Immutable","724. Find Pivot Index; 1480. Running Sum"],
+["Prefix Sum + HashMap","Must","Nếu prefix[j]-prefix[i]=k, tra prefix[j]-k trong map.","560. Subarray Sum Equals K","523. Continuous Subarray Sum; 1590. Make Sum Divisible by P"],
+["Prefix Sum + Modulo","Should","Các prefix có cùng remainder tạo ra đoạn có tổng chia hết cho k.","974. Subarray Sums Divisible by K","523. Continuous Subarray Sum; 1013. Partition Array"],
+["Prefix Sum + Frequency","Must","Đếm số prefix có cùng trạng thái/tổng để suy ra số đoạn thỏa mãn.","525. Contiguous Array","1124. Longest Well-Performing Interval"],
+["2D Prefix Sum","Should","Inclusion-exclusion để truy vấn tổng hình chữ nhật.","304. Range Sum Query 2D – Immutable","1314. Matrix Block Sum"],
+["Difference Array","Should","Cập nhật range bằng hai điểm cộng/trừ, sau đó prefix sum khôi phục kết quả.","1109. Corporate Flight Bookings","1094. Car Pooling; 370. Range Addition"]
+]],
+[1,"Stack & Queue","Stack là LIFO, Queue là FIFO. Monotonic structures duy trì thứ tự; mỗi phần tử thường chỉ push/pop hữu hạn lần nên amortized O(n).",[
+["Stack Fundamentals","Must","Push/pop/peek và call stack; phần tử vào sau ra trước.","20. Valid Parentheses","150. Evaluate Reverse Polish Notation; 155. Min Stack"],
+["Parentheses Matching","Must","Ngoặc mở push; ngoặc đóng phải khớp top hiện tại.","20. Valid Parentheses","921. Minimum Add to Make Parentheses Valid; 1249. Minimum Remove"],
+["Monotonic Stack","Must","Giữ stack tăng/giảm; pop các phần tử không còn là candidate hữu ích.","739. Daily Temperatures","496. Next Greater Element I; 503. Next Greater Element II; 901. Online Stock Span"],
+["Next Greater / Smaller","Should","Tìm phần tử gần nhất lớn hơn/nhỏ hơn bằng monotonic stack.","496. Next Greater Element I","503. Next Greater Element II; 1019. Next Greater Node"],
+["Histogram / Rectangle","Should","Tìm biên trái/phải nơi chiều cao nhỏ hơn để tính diện tích lớn nhất.","84. Largest Rectangle in Histogram","85. Maximal Rectangle"],
+["Queue Fundamentals","Must","FIFO; thường dùng trong BFS và xử lý stream.","933. Number of Recent Calls","225. Implement Stack using Queues; 346. Moving Average"],
+["Deque / Monotonic Queue","Should","Duy trì min/max của window bằng deque có thứ tự.","239. Sliding Window Maximum","1438. Longest Continuous Subarray"]
+]],
+[1,"Binary Search","Binary Search giảm search space theo một nửa. Binary Search on Answer cần predicate monotonic và invariant về boundary.",[
+["Basic Binary Search","Must","Tìm target trong sorted array bằng cách so sánh với mid.","704. Binary Search","35. Search Insert Position; 374. Guess Number"],
+["Matrix Search","Should","Xem matrix như sorted 1D array hoặc khai thác thứ tự hàng/cột.","74. Search a 2D Matrix","240. Search a 2D Matrix II"],
+["Modified Search","Must","Trong rotated sorted array, xác định nửa nào vẫn sorted.","33. Search in Rotated Sorted Array","81. Search in Rotated Sorted Array II"],
+["Search Minimum","Must","So sánh mid với boundary để xác định nửa chứa minimum.","153. Find Minimum in Rotated Sorted Array","154. Find Minimum II"],
+["Binary Search on Answer","Must","Tìm min/max đáp án thỏa predicate false→true hoặc true→false.","875. Koko Eating Bananas","1011. Capacity To Ship Packages; 1482. Minimum Days to Make Bouquets"],
+["Boundary Search","Must","Tìm first true / lower bound / upper bound; cẩn thận inclusive-exclusive.","34. Find First and Last Position","69. Sqrt(x); 744. Find Smallest Letter"]
+]],
+[1,"Sorting & Selection","Sorting tạo thứ tự để đơn giản hóa bài toán. Quickselect dùng partition để tìm K-th mà không sort toàn bộ.",[
+["Built-in Sort / Comparator","Must","Custom ordering; hiểu stable sort và cách viết comparator an toàn.","56. Merge Intervals","179. Largest Number; 937. Reorder Data in Log Files"],
+["Sorting + Two Pointers","Must","Sort rồi dùng hai pointer để giảm tìm kiếm cặp/bộ ba.","15. 3Sum","16. 3Sum Closest; 18. 4Sum"],
+["Merge Sort","Should","Divide and Conquer; sort hai nửa rồi merge O(n log n).","912. Sort an Array","148. Sort List; 315. Count of Smaller Numbers"],
+["Quick Sort","Should","Partition quanh pivot; average O(n log n), worst O(n²).","912. Sort an Array","Tự implement Quick Sort"],
+["Quickselect","Should","Partition và chỉ tiếp tục ở phía chứa K-th element.","215. Kth Largest Element","973. K Closest Points; 1985. Kth Largest Integer"],
+["K-th Element / Selection","Should","Chọn sorting, heap hoặc quickselect theo constraints và query pattern.","215. Kth Largest Element","703. Kth Largest in a Stream; 378. Kth Smallest in Sorted Matrix"]
+]],
+[2,"Linked List","Node nối bằng reference; trọng tâm là pointer manipulation, dummy node, fast/slow và giữ liên kết khi thay đổi next.",[
+["Traversal","Must","Duyệt từ head qua next; xử lý null và tail.","21. Merge Two Sorted Lists","203. Remove Linked List Elements; 83. Remove Duplicates"],
+["Reversal","Must","Dùng prev/current/next; lưu next trước khi đổi liên kết.","206. Reverse Linked List","92. Reverse Linked List II; 234. Palindrome Linked List"],
+["Fast / Slow","Must","Hai tốc độ khác nhau để tìm middle hoặc phát hiện cycle.","141. Linked List Cycle","876. Middle of the Linked List; 202. Happy Number"],
+["Reorder / Reverse","Must","Tìm middle → reverse nửa sau → merge hai nửa xen kẽ.","143. Reorder List","234. Palindrome Linked List"],
+["Two Pointers","Must","Khoảng cách cố định giữa hai pointer; dummy node xử lý head edge case.","19. Remove Nth Node From End","2095. Delete Middle Node; 1721. Swapping Nodes"],
+["Deep Copy","Should","Clone node và mapping node gốc → node mới, kể cả random pointer.","138. Copy List with Random Pointer","133. Clone Graph"],
+["Arithmetic / Traversal","Should","Xử lý từng chữ số và carry; hai list có thể dài khác nhau.","2. Add Two Numbers","445. Add Two Numbers II"],
+["Cycle Detection","Must","Floyd's algorithm: phase gặp nhau và phase tìm cycle entry.","142. Linked List Cycle II","287. Find the Duplicate Number"],
+["Doubly Linked List + HashMap","Should","Map cho lookup O(1), doubly linked list cho remove/insert O(1).","146. LRU Cache","460. LFU Cache"],
+["Heap + Merge","Should","K-way merge: heap chỉ giữ node nhỏ nhất hiện tại của mỗi list.","23. Merge K Sorted Lists","373. Find K Pairs with Smallest Sums"],
+["Group Reversal","Should","Reverse từng nhóm k node và nối đúng phần trước/sau nhóm.","25. Reverse Nodes in K-Group","92. Reverse Linked List II"]
+]],
+[2,"Trees","DFS thường xử lý subtree từ dưới lên; BFS dùng queue theo level. BST có invariant thứ tự; inorder cho thứ tự tăng dần.",[
+["Basic DFS","Must","Recursive traversal với base case; return thông tin từ subtree.","104. Maximum Depth of Binary Tree","100. Same Tree; 111. Minimum Depth"],
+["Recursive Tree Transform","Must","Biến đổi node/subtree qua recursion.","226. Invert Binary Tree","617. Merge Two Binary Trees; 114. Flatten Binary Tree"],
+["Structural Comparison","Must","So sánh đồng thời value, left và right subtree.","100. Same Tree","101. Symmetric Tree; 572. Subtree of Another Tree"],
+["Height / Balancing","Must","Tính height bottom-up; kiểm tra chênh lệch chiều cao.","110. Balanced Binary Tree","111. Minimum Depth"],
+["Tree Diameter","Must","Kết hợp chiều cao hai nhánh tại mỗi node để cập nhật đường kính.","543. Diameter of Binary Tree","687. Longest Univalue Path"],
+["BFS / Level Order","Must","Queue; chụp size queue ở đầu mỗi level.","102. Binary Tree Level Order Traversal","107. Level Order II; 637. Average of Levels"],
+["BST Constraints","Must","Validate bằng lower/upper bounds, không chỉ so sánh parent.","98. Validate Binary Search Tree","700. Search in BST; 701. Insert into BST"],
+["Inorder / BST","Must","Inorder traversal của BST tạo dãy sorted.","230. Kth Smallest Element in a BST","173. BST Iterator; 538. Convert BST to Greater Tree"],
+["BFS / View","Should","Chọn node theo vị trí trong từng level.","199. Binary Tree Right Side View","515. Find Largest Value in Each Tree Row"],
+["Tree Reconstruction","Should","Dùng traversal order để xác định root và chia hai subtree.","105. Construct Binary Tree","106. Construct from Inorder and Postorder"],
+["Lowest Common Ancestor","Must","Tìm node thấp nhất có cả hai target nằm trong subtree.","236. Lowest Common Ancestor","235. Lowest Common Ancestor of a BST"],
+["Advanced DFS / Path","Should","Phân biệt path root-to-leaf với path đi qua node bất kỳ.","124. Binary Tree Maximum Path Sum","112. Path Sum; 113. Path Sum II"]
+]],
+[2,"Heap & Priority Queue","Heap là complete binary tree thỏa heap property. Peek O(1), insert/remove O(log n), heapify O(n).",[
+["Max Heap","Must","Luôn lấy phần tử lớn nhất hiện tại.","1046. Last Stone Weight","2558. Take Gifts From the Richest Pile"],
+["Min Heap","Must","Luôn lấy phần tử nhỏ nhất hiện tại; Java PriorityQueue mặc định là min heap.","703. Kth Largest Element in a Stream","295. Find Median from Data Stream"],
+["Top K","Must","Heap size K giữ các candidate tốt nhất; chọn min/max heap theo bài.","973. K Closest Points to Origin","347. Top K Frequent; 692. Top K Frequent Words"],
+["Quickselect / Heap","Must","So sánh partition trung bình nhanh với heap ổn định O(n log k).","215. Kth Largest Element","378. Kth Smallest in Sorted Matrix"],
+["Heap + Greedy","Should","Chọn task/resource tốt nhất theo priority ở mỗi bước.","621. Task Scheduler","767. Reorganize String; 1642. Furthest Building"],
+["Heap + Merge","Should","K-way merge nhiều sorted streams bằng heap candidate.","23. Merge K Sorted Lists","355. Design Twitter; 373. Find K Pairs"],
+["Two Heaps","Should","Max heap giữ nửa dưới, min heap giữ nửa trên.","295. Find Median from Data Stream","480. Sliding Window Median"]
+]],
+[2,"Tries","Trie là prefix tree; mỗi node đại diện một prefix, terminal marker đánh dấu từ hoàn chỉnh. Search O(L).",[
+["Trie Fundamentals","Must","Root, children, terminal marker; mỗi cạnh là một ký tự.","208. Implement Trie","Tự implement Trie bằng Java"],
+["Insert / Search / StartsWith","Must","Duyệt từng ký tự để thêm hoặc kiểm tra path.","208. Implement Trie","720. Longest Word in Dictionary"],
+["Prefix Matching","Should","Tìm prefix chung hoặc mapping theo prefix.","14. Longest Common Prefix","648. Replace Words; 677. Map Sum Pairs"],
+["Wildcard Search","Should","Wildcard có thể mở nhiều nhánh; kết hợp DFS.","211. Design Add and Search Words","1804. Implement Trie II"],
+["Trie + DFS / Backtracking","Optional","Trie giảm số lần tìm từ lặp lại khi DFS trên grid.","212. Word Search II","79. Word Search"]
+]],
+[2,"Intervals","Interval [start,end]; sorting giúp phát hiện overlap. Sweep line xử lý event; heap quản lý end-time đang hoạt động.",[
+["Merge","Must","Sort theo start; nếu overlap thì mở rộng end hiện tại.","56. Merge Intervals","57. Insert Interval; 986. Interval List Intersections"],
+["Insert","Must","Chia interval thành trước, overlap và sau interval mới.","57. Insert Interval","986. Interval List Intersections"],
+["Overlap","Must","Kiểm tra giao nhau và thống nhất inclusive/exclusive boundary.","252. Meeting Rooms","2406. Divide Intervals Into Minimum Number of Groups"],
+["Heap","Should","Min heap lưu end time để tìm phòng được giải phóng sớm nhất.","253. Meeting Rooms II","2406. Divide Intervals Into Minimum Number of Groups"],
+["Greedy Scheduling","Must","Chọn interval kết thúc sớm để giữ nhiều lựa chọn cho phần còn lại.","435. Non-overlapping Intervals","452. Minimum Number of Arrows"],
+["Sweep / Heap","Optional","Sort event/query; heap quản lý interval phù hợp đang hoạt động.","1851. Minimum Interval to Include Each Query","2406. Divide Intervals Into Minimum Number of Groups"]
+]],
+[3,"Recursion","Recursive function cần base case, recursive case và tiến triển về input nhỏ hơn. Mỗi call có stack frame riêng.",[
+["Base Case / Recursive Case","Must","Xác định điều kiện dừng và cách thu nhỏ input.","509. Fibonacci Number","344. Reverse String; 206. Reverse Linked List"],
+["Call Stack / Stack Frame","Must","Theo dõi parameter, local variable và return point của từng call.","104. Maximum Depth of Binary Tree","21. Merge Two Sorted Lists"],
+["Return Propagation","Must","Kết hợp kết quả trả về từ recursive calls.","110. Balanced Binary Tree","543. Diameter of Binary Tree"],
+["Recursion Tree","Must","Đếm số nhánh và độ sâu để phân tích complexity.","70. Climbing Stairs","509. Fibonacci Number"],
+["Memoization","Should","Cache kết quả theo state để tránh tính lại subproblem.","70. Climbing Stairs","198. House Robber; 746. Min Cost Climbing Stairs"]
+]],
+[3,"Backtracking","Search trong state-space tree bằng Choose → Explore → Undo. Path là lời giải tạm; pruning loại nhánh không thể hợp lệ.",[
+["Subsets","Must","Mỗi phần tử có hai lựa chọn: chọn hoặc bỏ qua.","78. Subsets","90. Subsets II; 1863. Sum of All Subset XOR Totals"],
+["Combinations","Must","Chọn theo start index để tránh các hoán vị trùng của cùng tổ hợp.","39. Combination Sum","40. Combination Sum II; 77. Combinations"],
+["Permutations","Must","Thứ tự quan trọng; dùng used[] hoặc swap để đánh dấu phần tử đã chọn.","46. Permutations","47. Permutations II"],
+["Duplicate Handling","Must","Sort trước; skip duplicate cùng level hoặc dùng visited phù hợp.","90. Subsets II","40. Combination Sum II; 47. Permutations II"],
+["Grid Search","Must","DFS trên grid, đánh dấu visited và undo khi quay lui.","79. Word Search","980. Unique Paths III"],
+["Partitioning","Should","Chia input thành nhóm/đoạn thỏa constraint.","131. Palindrome Partitioning","93. Restore IP Addresses; 698. Partition to K Equal Sum Subsets"],
+["Cartesian Product","Must","Mỗi vị trí có nhiều lựa chọn độc lập; sinh mọi combination.","17. Letter Combinations of a Phone Number","401. Binary Watch"],
+["Constraint Search","Should","Duy trì constraint và pruning để giảm search space.","51. N-Queens","37. Sudoku Solver; 52. N-Queens II"]
+]],
+[3,"Graphs — DFS / BFS","Graph gồm vertex và edge; adjacency list thường tiết kiệm hơn matrix. DFS đi sâu, BFS theo lớp khoảng cách.",[
+["Grid DFS / BFS","Must","Mỗi cell là vertex; hướng đi hợp lệ tạo edge.","200. Number of Islands","695. Max Area of Island; 733. Flood Fill"],
+["Graph Traversal / Cloning","Must","Visited map ngăn cycle vô hạn và hỗ trợ clone node.","133. Clone Graph","841. Keys and Rooms"],
+["Grid DFS / Components","Must","DFS đếm diện tích hoặc thành phần liên thông.","695. Max Area of Island","1254. Number of Closed Islands; 1020. Number of Enclaves"],
+["Multi-source BFS","Must","Đưa tất cả source vào queue ban đầu để lan truyền đồng thời.","994. Rotting Oranges","542. 01 Matrix; 1162. As Far from Land as Possible"],
+["Reverse DFS / BFS","Should","Bắt đầu từ đích/biên để tìm các node có thể tới.","417. Pacific Atlantic Water Flow","130. Surrounded Regions"],
+["Boundary DFS","Should","Đánh dấu vùng nối với boundary trước, xử lý phần còn lại sau.","130. Surrounded Regions","1020. Number of Enclaves"],
+["Cycle Detection","Must","Directed graph dùng recursion state; undirected có thể dùng parent/DSU.","207. Course Schedule","684. Redundant Connection; 785. Is Graph Bipartite"],
+["Topological Sort","Should","Sắp xếp DAG theo dependency bằng Kahn indegree hoặc DFS.","210. Course Schedule II","802. Find Eventual Safe States; 2115. Find All Possible Recipes"]
+]],
+[3,"Advanced Graph Algorithms","DSU quản lý connected components; shortest path chọn BFS/Dijkstra theo weights; MST nối tất cả node với tổng cost nhỏ nhất.",[
+["Union Find / DSU","Should","Find + Union, path compression và union by size/rank.","684. Redundant Connection","547. Number of Provinces; 1319. Make Network Connected"],
+["BFS Shortest Path","Should","BFS tìm số cạnh ít nhất trong unweighted graph.","127. Word Ladder","752. Open the Lock; 1091. Shortest Path in Binary Matrix"],
+["Dijkstra","Should","Relax cạnh có weight không âm; min heap chọn distance nhỏ nhất.","743. Network Delay Time","1514. Path with Maximum Probability; 1631. Path With Minimum Effort"],
+["Eulerian Path","Optional","Điều kiện degree và Hierholzer để dùng mỗi edge đúng một lần.","332. Reconstruct Itinerary","2097. Valid Arrangement of Pairs"],
+["Minimum Spanning Tree","Should","Kruskal + DSU hoặc Prim + heap; cut property.","1584. Min Cost to Connect All Points","1135. Connecting Cities With Minimum Cost"],
+["Binary Search + Graph","Optional","Binary search threshold; kiểm tra connectivity/path feasibility.","778. Swim in Rising Water","1631. Path With Minimum Effort"],
+["Advanced Topological Sort","Optional","Xây dependency graph từ thứ tự/ràng buộc phức tạp.","269. Alien Dictionary","1203. Sort Items by Groups"]
+]],
+[4,"Greedy","Greedy chọn local best; cần chứng minh bằng greedy-choice property, optimal substructure hoặc exchange argument.",[
+["Greedy Reachability","Must","Duy trì vị trí xa nhất có thể đạt được.","55. Jump Game","1024. Video Stitching; 1326. Minimum Taps"],
+["Greedy Range","Must","Mỗi bước chọn range mở rộng reach xa nhất.","45. Jump Game II","1326. Minimum Number of Taps"],
+["Greedy Accumulation","Must","Duy trì balance và xác định điểm bắt đầu khả thi.","134. Gas Station","860. Lemonade Change; 135. Candy"],
+["Frequency + Greedy","Should","Dựa trên frequency để phân phối/lựa chọn phần tử.","846. Hand of Straights","767. Reorganize String; 621. Task Scheduler"],
+["Interval Scheduling","Must","Chọn interval kết thúc sớm để tối đa số interval không overlap.","435. Non-overlapping Intervals","452. Minimum Number of Arrows; 646. Maximum Length of Pair Chain"],
+["Interval Greedy","Should","Sort theo endpoint/start tùy mục tiêu tối ưu.","452. Minimum Number of Arrows","435. Non-overlapping Intervals; 1024. Video Stitching"]
+]],
+[4,"Dynamic Programming — 1D","DP lưu kết quả subproblem. Define state → base case → transition → memoization/tabulation → space optimization.",[
+["Basic 1D DP","Must","State hiện tại được xây từ một/vài trạng thái trước.","70. Climbing Stairs","509. Fibonacci Number; 746. Min Cost Climbing Stairs"],
+["Linear DP","Must","Mỗi vị trí có lựa chọn; state phụ thuộc các vị trí trước.","198. House Robber","213. House Robber II; 740. Delete and Earn"],
+["DP with Choices","Must","Thử các lựa chọn và lấy min/max hoặc số cách.","322. Coin Change","279. Perfect Squares; 983. Minimum Cost For Tickets"],
+["Kadane's Algorithm","Must","Duy trì maximum subarray kết thúc tại vị trí hiện tại.","53. Maximum Subarray","918. Maximum Sum Circular Subarray"],
+["DP vs Greedy","Should","Kiểm tra có cần lưu nhiều trạng thái hay local decision đã đủ.","198. House Robber","55. Jump Game; 45. Jump Game II"]
+]],
+[4,"Dynamic Programming — 2D","State có hai chiều, thường biểu diễn hai index, grid cell, item/capacity hoặc hai trạng thái.",[
+["Grid DP","Must","Tính cell từ các cell trước; xử lý boundary và obstacle.","62. Unique Paths","63. Unique Paths II; 64. Minimum Path Sum; 120. Triangle"],
+["String DP / LCS","Must","dp[i][j] mô tả quan hệ giữa hai prefix của chuỗi.","1143. Longest Common Subsequence","583. Delete Operation; 1035. Uncrossed Lines"],
+["State Transition","Should","Kết hợp nhiều trạng thái trước để tạo trạng thái hiện tại.","97. Interleaving String","115. Distinct Subsequences"],
+["State Machine","Should","Mỗi state là một trạng thái hoạt động/hành động khác nhau.","309. Best Time to Buy and Sell Stock with Cooldown","714. Stock with Fee; 123. Stock III"],
+["Unbounded Knapsack","Must","Một item có thể dùng nhiều lần; loop order quyết định combination/permutation.","518. Coin Change II","322. Coin Change; 1449. Form Largest Integer"],
+["DP Transformation","Should","Chuyển bài toán về subset sum hoặc đếm cách đạt target.","494. Target Sum","416. Partition Equal Subset Sum; 1049. Last Stone Weight II"],
+["Distinct Subsequences","Should","Đếm số cách tạo subsequence; xử lý ký tự trùng qua transition.","115. Distinct Subsequences","1143. Longest Common Subsequence"],
+["Edit DP","Should","Min cost insert/delete/replace giữa hai chuỗi.","72. Edit Distance","583. Delete Operation; 712. Minimum ASCII Delete Sum"]
+]],
+[4,"Advanced Dynamic Programming","Các state phức tạp hơn: interval, tree, bitmask hoặc nhiều constraint. Học sau DP 1D/2D cơ bản.",[
+["Interval DP","Optional","dp[l][r] giải đoạn; thử điểm chia hoặc phần tử cuối cùng.","312. Burst Balloons","516. Longest Palindromic Subsequence; 1039. Minimum Score Triangulation"],
+["Tree DP","Optional","Kết hợp state từ các child để tính tối ưu tại node.","337. House Robber III","968. Binary Tree Cameras"],
+["Bitmask DP","Optional","Mask biểu diễn tập đã chọn; transition thêm một bit.","698. Partition to K Equal Sum Subsets","847. Shortest Path Visiting All Nodes; 1125. Smallest Sufficient Team"],
+["State Compression","Optional","Giảm số state/chiều cần lưu.","123. Best Time to Buy and Sell Stock III","188. Best Time to Buy and Sell Stock IV"],
+["Multi-dimensional DP","Optional","Nhiều constraint như weight, capacity hoặc số lượng.","474. Ones and Zeroes","879. Profitable Schemes"]
+]],
+[5,"Bit Manipulation","Thao tác trực tiếp trên binary: AND, OR, XOR, NOT, shift và bitmask.",[
+["AND / OR / XOR / NOT","Must","Hiểu truth table; XOR(a,a)=0 và XOR(a,0)=a.","136. Single Number","191. Number of 1 Bits; 338. Counting Bits"],
+["Bitwise Shift","Must","Dịch bit để kiểm tra/đảo vị trí bit.","190. Reverse Bits","231. Power of Two; 342. Power of Four"],
+["Check / Set / Clear Bit","Must","Mask: test n&(1<<i), set n|(1<<i), clear n&~(1<<i).","191. Number of 1 Bits","268. Missing Number; 260. Single Number III"],
+["XOR Properties","Should","Dùng tính chất XOR để loại cặp trùng.","136. Single Number","389. Find the Difference; 260. Single Number III"],
+["Bitmask","Should","Một integer biểu diễn tập lựa chọn; mỗi bit là trạng thái.","78. Subsets","318. Maximum Product of Word Lengths; 187. Repeated DNA"],
+["Bitmask DP","Optional","DP trên các subset được biểu diễn bằng mask.","698. Partition to K Equal Sum Subsets","847. Shortest Path Visiting All Nodes"]
+]],
+[5,"Math & Geometry","Modulo, GCD/LCM, prime, coordinate geometry và number theory cơ bản.",[
+["Modulo / Remainder","Must","Quy tắc modulo, remainder âm và tránh overflow.","412. Fizz Buzz","7. Reverse Integer; 9. Palindrome Number; 50. Pow(x,n)"],
+["GCD / LCM","Should","Euclidean algorithm; lcm(a,b)=a/gcd(a,b)*b.","1979. Find GCD of Array","1071. Greatest Common Divisor of Strings; 914. X of a Kind"],
+["Prime Numbers","Should","Prime check, divisors và Sieve of Eratosthenes.","204. Count Primes","2523. Closest Prime Numbers in Range"],
+["Basic Geometry","Should","Distance, coordinate, slope và area.","149. Max Points on a Line","593. Valid Square; 223. Rectangle Area"],
+["Number Theory","Optional","Prime factorization, divisibility và modular arithmetic.","50. Pow(x,n)","878. Nth Magical Number"],
+["Computational Geometry","Optional","Orientation, cross product, line intersection, convex hull.","587. Erect the Fence","1232. Check If It Is a Straight Line"]
+]],
+[5,"String Algorithms","Frequency, string matching và thuật toán tối ưu cho pattern matching.",[
+["Character Frequency","Must","Frequency array hoặc HashMap đếm ký tự.","242. Valid Anagram","387. First Unique Character; 438. Find All Anagrams"],
+["String Matching Basics","Must","Naive matching, substring, prefix/suffix.","28. Find the Index of the First Occurrence","459. Repeated Substring Pattern; 796. Rotate String"],
+["KMP","Should","LPS/prefix function cho phép fallback mà không so sánh lại từ đầu.","28. Find the Index of the First Occurrence","1392. Longest Happy Prefix"],
+["Rabin-Karp","Should","Rolling hash để so sánh substring; lưu ý hash collision.","1044. Longest Duplicate Substring","187. Repeated DNA Sequences"],
+["Manacher","Optional","Palindrome radius mở rộng quanh tâm trong O(n).","5. Longest Palindromic Substring","647. Palindromic Substrings"]
+]],
+[5,"Design Data Structures","Thiết kế theo operations và complexity mục tiêu; kết hợp nhiều DS và duy trì invariant.",[
+["Stack / Queue Design","Must","Implement một DS bằng DS khác; xác định operation cost.","225. Implement Stack using Queues","232. Implement Queue using Stacks"],
+["HashMap-based Design","Must","Key lookup, index mapping và uniqueness.","380. Insert Delete GetRandom O(1)","705. Design HashSet; 706. Design HashMap"],
+["LRU Cache","Should","HashMap + doubly linked list để get/put O(1).","146. LRU Cache","460. LFU Cache"],
+["Min Stack","Should","Duy trì minimum cùng với stack state.","155. Min Stack","716. Max Stack"],
+["Randomized Set","Should","ArrayList + map index để insert/delete/getRandom O(1) trung bình.","380. Insert Delete GetRandom O(1)","519. Random Flip Matrix"],
+["Advanced Design","Optional","Kết hợp nhiều cấu trúc và invariant phức tạp.","432. All O'one Data Structure","460. LFU Cache; 295. Find Median"]
+]],
+[6,"Mixed Practice & Interview Prep","Tổng hợp pattern, nhận diện đề chưa biết trước và luyện giao tiếp như một buổi interview.",[
+["Mixed Easy","Must","Recall data structures và pattern cơ bản.","Chọn bài Easy chưa làm","Array; HashMap; Stack; Linked List"],
+["Mixed Medium","Must","Tự nhận diện pattern, không nhìn tag/topic.","Chọn bài Medium ngẫu nhiên","Two Pointers; Sliding Window; BFS; Binary Search"],
+["Mixed Hard","Should","Kết hợp nhiều kỹ thuật và tối ưu complexity.","Chọn bài Hard phù hợp","Graph + Heap; DP + Binary Search"],
+["Timed Practice","Should","Giải dưới giới hạn thời gian; chia thời gian phân tích/code/test.","Timed LeetCode set","Một Easy + một Medium trong một phiên"],
+["Mock Interview","Must","Clarify, brute force, optimize, prove, code, test và discuss trade-offs.","Mock interview 35–45 phút","Giải thích TC/SC và edge cases"],
+["Revisit Weak Problems","Must","Re-solve bài sai sau khoảng nghỉ; ghi nguyên nhân sai.","Bài đã đánh dấu review","Re-solve không xem solution"]
+]]
+];
+const phaseNames=P.map(x=>x.name);
+const state=JSON.parse(localStorage.getItem("dsa-progress-v1")||"{}");
+const key=(ti,pi)=>ti+"-"+pi;
+const allPatterns=T.reduce((n,t)=>n+t[3].length,0);
+document.getElementById("patternCount").textContent=allPatterns;
+function save(){localStorage.setItem("dsa-progress-v1",JSON.stringify(state));updateProgress()}
+function updateProgress(){let n=Object.values(state).filter(Boolean).length;document.getElementById("doneCount").textContent=n;document.getElementById("overallProgress").style.width=(n/allPatterns*100)+"%"}
+function priorityClass(p){return p==="Must"?"must":p==="Should"?"should":"optional"}
+function renderPhases(){document.getElementById("phaseCards").innerHTML=P.map(p=>`<div class="phasebox"><h3>Phase ${p.phase} · ${p.name}</h3><p>${p.desc}</p><div class="actions"><button class="btn ghost" onclick="filterPhase(${p.phase})">Explore phase →</button></div></div>`).join("")}
+function renderTopics(phase="all",query="",pri="all"){
+ const host=document.getElementById("topics");let out="",shown=0;
+ T.forEach((t,ti)=>{if(phase!=="all"&&t[0]!==phase)return;
+ const matches=t[3].map((p,pi)=>({p,pi})).filter(({p})=>(pri==="all"||p[1]===pri)&&(!query||[t[1],p[0],p[2],p[3],p[4]].join(" ").toLowerCase().includes(query)));
+ if(query&&!matches.length&&![t[1],t[2]].join(" ").toLowerCase().includes(query))return;
+ shown++;let pats=query?matches:t[3].map((p,pi)=>({p,pi}));
+ out+=`<article class="topic" id="topic-${ti}"><div class="topichead" onclick="toggleTopic(${ti})"><div class="num">${ti+1}</div><div class="topicname"><h3>${t[1]}</h3><p>${pats.length} sub-patterns · ${t[2]}</p></div><div class="topicmeta"><span class="pill">${phaseNames[t[0]].split(" ")[0]}</span><span class="pill">${t[3].filter(x=>x[1]==="Must").length} Must</span></div><span>⌄</span></div><div class="topicbody"><div class="theory"><b>Core theory</b><p>${t[2]}</p></div><div class="patterns">${pats.map(({p,pi})=>`<button class="pattern" onclick="showPattern(event,${ti},${pi})"><div class="patterntop"><h4>${p[0]}</h4><span class="pill ${priorityClass(p[1])}">${p[1]}</span></div><p>${p[2]}</p><div class="problem">Core: ${p[3]}</div><div class="done"><input type="checkbox" ${state[key(ti,pi)]?"checked":""} onclick="event.stopPropagation();markDone(${ti},${pi},this.checked)"><span>${state[key(ti,pi)]?"Completed":"Mark as completed"}</span></div></button>`).join("")}</div><div class="detail" id="detail-${ti}"></div></div></article>`;
+ });
+ host.innerHTML=out||'<div class="empty">Không tìm thấy kết quả phù hợp.</div>';
+ document.getElementById("listTitle").textContent=phase==="all"?"All topics":"Phase "+phase+" · "+P[phase].name;
+ document.getElementById("listSub").textContent=`${shown} topics · Click sub-pattern để xem theory, recognition và practice.`;
+}
+function toggleTopic(i){document.getElementById("topic-"+i)?.classList.toggle("open")}
+function showPattern(e,ti,pi){e.stopPropagation();const p=T[ti][3][pi],d=document.getElementById("detail-"+ti);d.classList.add("show");d.innerHTML=`<h4>${p[0]} <span class="pill ${priorityClass(p[1])}">${p[1]}-know</span></h4><p><b>Theory:</b> ${p[2]}</p><p><b>Recognition:</b> ${recognition(p[0])}</p><p><b>Core problem:</b> ${p[3]}</p><p><b>Additional practice:</b> ${p[4]}</p><p><b>Study checklist:</b> giải thích intuition → brute force → optimization → invariant/proof → Java implementation → TC/SC → edge cases.</p><div class="actions"><button class="btn" onclick="markDone(${ti},${pi},true);this.textContent='Completed ✓'">Mark completed</button><button class="btn ghost" onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth'})">Go to interactive lab</button></div>`;d.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function recognition(n){const m={"Hash Set":"Cần kiểm tra một giá trị đã xuất hiện chưa hoặc cần uniqueness.","Frequency Counting":"Cần đếm số lần xuất hiện hoặc so sánh tần suất.","HashMap / Complement":"Cần tìm phần tử bổ sung dựa trên giá trị đã thấy.","Opposite Direction":"Sorted input/palindrome; hai đầu có thể loại trừ theo điều kiện.","Variable Window":"Đoạn liên tục và có thể shrink/expand để khôi phục điều kiện.","Fixed Window":"Đoạn liên tục có độ dài k cố định.","Prefix Sum + HashMap":"Cần đếm/tìm subarray theo tổng hoặc trạng thái prefix.","Monotonic Stack":"Cần next greater/smaller hoặc nearest boundary.","Binary Search on Answer":"Đáp án có miền tìm kiếm và feasibility monotonic.","Fast / Slow":"Cần middle, cycle hoặc hai tốc độ duyệt khác nhau.","Multi-source BFS":"Nhiều điểm bắt đầu lan truyền đồng thời.","Topological Sort":"Có dependency/prerequisite và cần thứ tự hợp lệ.","Greedy Reachability":"Cần biết có thể vươn tới đâu với lựa chọn hiện tại.","Basic 1D DP":"Có overlapping subproblems và state phụ thuộc các bước trước."};return m[n]||"Nhìn vào constraints, input structure và operations cần tối ưu; thử brute force trước rồi tìm invariant giúp giảm search space."}
+function markDone(ti,pi,v){state[key(ti,pi)]=v;save();const cb=document.querySelector(`#topic-${ti} .pattern:nth-child(${pi+1}) input`);if(cb)cb.checked=v}
+function filterPhase(n){document.getElementById("search").value="";document.getElementById("priority").value="all";renderTopics(n);document.getElementById("roadmap").scrollIntoView({behavior:"smooth"});document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.go==="phase"+n))}
+document.getElementById("search").addEventListener("input",e=>renderTopics("all",e.target.value.toLowerCase(),document.getElementById("priority").value));
+document.getElementById("priority").addEventListener("change",e=>renderTopics("all",document.getElementById("search").value.toLowerCase(),e.target.value));
+document.getElementById("expandAll").onclick=()=>document.querySelectorAll(".topic").forEach(x=>x.classList.add("open"));
+document.getElementById("collapseAll").onclick=()=>document.querySelectorAll(".topic").forEach(x=>x.classList.remove("open"));
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{let g=b.dataset.go;if(g==="overview"){document.getElementById("overview").scrollIntoView({behavior:"smooth"});renderTopics()}else if(g==="lab")document.getElementById("lab").scrollIntoView({behavior:"smooth"});else if(g.startsWith("phase"))filterPhase(+g.slice(5));document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b))});
+document.querySelectorAll(".nav button[data-go=\"all-lab\"]").forEach(b=>b.onclick=()=>document.getElementById("all-topic-lab").scrollIntoView({behavior:"smooth"}));
+renderPhases();renderTopics();updateProgress();
+
+/* Full-roadmap topic playground: each roadmap topic has a distinct, step-traceable example. */
+(()=>{
+const labs=[
+{id:"arrays",name:"1. Arrays & Hashing",concept:"Hash Set / frequency counting",cue:"Ask whether a value has appeared before, how often it appears, or what complement is needed.",inv:"A set/map summarizes all previously processed elements so each new item can be checked without rescanning.",cx:"Expected O(n) time and O(n) extra space for HashSet/HashMap.",java:"HashSet<Integer> seen = new HashSet<>(); use !seen.add(x) to detect a duplicate.",sample:{values:[3,1,4,2,3]},run:x=>{let a=x.values||[],seen=new Set(),s=[],dup=null;a.forEach((v,i)=>{let had=seen.has(v);s.push({msg:had?`${v} already exists → duplicate found.`:`${v} is new → insert into set.`,view:`Set = {${[...seen].join(", ")}}${had?" · duplicate="+v:""}`});if(had&&dup===null)dup=v;seen.add(v)});return {steps:s,result:dup===null?"No duplicates.":`First repeated value: ${dup}.`}}},
+{id:"two",name:"2. Two Pointers",concept:"Opposite-direction pointers on sorted data",cue:"Sorted array, palindrome, pair sum, or a problem where pointer movement can safely discard candidates.",inv:"When sum is too small increase left; when too large decrease right. Each move discards impossible pairs.",cx:"O(n) after sorting; O(1) extra space (excluding sort).",java:"int l=0,r=a.length-1; while(l<r) { ... }",sample:{values:[1,2,4,6,8,9],target:10},run:x=>{let a=x.values||[],t=Number(x.target),l=0,r=a.length-1,s=[],found=null;while(l<r){let z=a[l]+a[r];s.push({msg:`a[${l}]+a[${r}]=${a[l]}+${a[r]}=${z}. ${z<t?"Too small → move left.":z>t?"Too large → move right.":"Target found."}`,view:`${a.map((v,i)=>`[${v}${i===l?" L":""}${i===r?" R":""}]`).join(" ")}`});if(z===t){found=[l,r];break}if(z<t)l++;else r--;}return {steps:s,result:found?`Found indices ${found}.`:"No pair found."}}},
+{id:"window",name:"3. Sliding Window",concept:"Variable-size window with a validity invariant",cue:"The required answer is a contiguous subarray/substring and the condition can be maintained while moving boundaries.",inv:"Expand right; while the window violates uniqueness, shrink left. Update best only when valid.",cx:"O(n) because each index enters and leaves the window at most once.",java:"Use int left; for right... update counts; while(invalid) remove a[left++].",sample:{text:"abcaabc"},run:x=>{let a=String(x.text||""),l=0,set=new Set(),best="",s=[];for(let r=0;r<a.length;r++){let c=a[r];while(set.has(c)){set.delete(a[l]);s.push({msg:`Duplicate '${c}' → remove '${a[l]}' from left.`,view:`${a.slice(l+1,r+1)} (shrinking)`});l++}set.add(c);if(r-l+1>best.length)best=a.slice(l,r+1);s.push({msg:`Add '${c}'. Valid window = "${a.slice(l,r+1)}"; best = "${best}".`,view:[...a].map((v,i)=>`[${v}${i>=l&&i<=r?" •":""}]`).join(" ")})}return {steps:s,result:`Longest unique substring: "${best}" (length ${best.length}).`}}},
+{id:"prefix",name:"4. Prefix Sum & Difference Arrays",concept:"Precompute cumulative sums for fast range queries",cue:"Many range-sum queries, subarray sum equals K, or range updates.",inv:"prefix[i] stores sum of elements before i; sum(l,r)=prefix[r+1]-prefix[l].",cx:"Build O(n), each range query O(1); prefix+hashmap subarray count O(n) expected.",java:"long[] prefix = new long[n+1]; prefix[i+1]=prefix[i]+a[i].",sample:{values:[2,4,1,3,5],left:1,right:3},run:x=>{let a=x.values||[],p=[0],s=[];a.forEach((v,i)=>{p.push(p[p.length-1]+v);s.push({msg:`prefix[${i+1}] = prefix[${i}] + ${v} = ${p[i+1]}.`,view:`prefix = [${p.join(", ")}]`})});let l=Math.max(0,Number(x.left)||0),r=Math.min(a.length-1,Number(x.right)||0);return {steps:s,result:`sum(${l}, ${r}) = prefix[${r+1}] - prefix[${l}] = ${(p[r+1]??0)-(p[l]??0)}.`}}},
+{id:"stack",name:"5. Stack & Queue",concept:"LIFO/FIFO and monotonic stack",cue:"Nested structure matching, undo/reverse order, next greater/smaller, or process items in arrival order.",inv:"Monotonic stack stores unresolved indices; a larger current value resolves smaller values on top.",cx:"Each index is pushed and popped at most once: O(n) time, O(n) space.",java:"Use ArrayDeque<Integer>; push/pop/peek for stack, offer/poll for queue.",sample:{values:[2,1,3,2,4]},run:x=>{let a=x.values||[],st=[],ans=Array(a.length).fill(null),s=[];a.forEach((v,i)=>{let popped=[];while(st.length&&a[st[st.length-1]]<v){let j=st.pop();ans[j]=v;popped.push(a[j])}s.push({msg:`Current ${v}: ${popped.length?`resolve next-greater for ${popped.join(", ")}.`:"nothing to resolve."} Push index ${i}.`,view:`Stack values: [${st.map(j=>a[j]).join(", ")}] → after push [${[...st.map(j=>a[j]),v].join(", ")}]`});st.push(i)});return {steps:s,result:`Next greater: [${ans.map(v=>v??"none").join(", ")}].`}}},
+{id:"binary",name:"6. Binary Search",concept:"Search a monotonic ordered space",cue:"Sorted array or answer range where a feasibility predicate changes monotonically.",inv:"Maintain a search interval guaranteed to contain the answer; each step removes half.",cx:"O(log n) search; binary search on answer is O(log range × feasibility-check).",java:"while (left <= right) { int mid = left + (right-left)/2; ... }",sample:{values:[1,3,5,7,9,11,13,15],target:11},run:x=>{let a=x.values||[],t=Number(x.target),l=0,r=a.length-1,s=[],found=-1;while(l<=r){let m=l+Math.floor((r-l)/2),v=a[m];s.push({msg:`mid=${m}, value=${v}. ${v===t?"Found.":v<t?"Value smaller → search right half.":"Value larger → search left half."}`,view:`${a.map((z,i)=>`[${z}${i===m?" M":""}${i<l||i>r?" ×":""}]`).join(" ")}`});if(v===t){found=m;break}if(v<t)l=m+1;else r=m-1}return {steps:s,result:found<0?"Target not found.":`Target index = ${found}.`}}},
+{id:"sorting",name:"7. Sorting & Selection",concept:"Sort to expose order; selection finds kth element without full sorting",cue:"Need ordering, intervals, nearest pairs, or kth smallest/largest.",inv:"Partition places pivot in final rank; all left values are <= pivot and right values >= pivot (for ascending order).",cx:"Built-in sort O(n log n); Quickselect average O(n), worst O(n²).",java:"Arrays.sort for primitives; Arrays.sort(objects, comparator); PriorityQueue for streaming Top K.",sample:{values:[7,2,9,4,1,6]},run:x=>{let a=(x.values||[]).slice(),s=[];for(let i=0;i<a.length;i++){let min=i;for(let j=i+1;j<a.length;j++)if(a[j]<a[min])min=j;[a[i],a[min]]=[a[min],a[i]];s.push({msg:`Selection pass ${i+1}: choose minimum ${a[i]} from unsorted suffix.`,view:`[${a.join(", ")}]`})}return {steps:s,result:`Sorted ascending: [${a.join(", ")}].`}}},
+{id:"list",name:"8. Linked List",concept:"Pointer rewiring and fast/slow pointers",cue:"Sequential nodes with no random access; reverse, detect cycle, find middle, or merge lists.",inv:"During reversal, prev is the reversed prefix; curr is the remaining suffix. Save next before rewiring.",cx:"Traversal/reversal O(n), O(1) extra space iteratively.",java:"ListNode next = curr.next; curr.next = prev; prev = curr; curr = next;",sample:{values:[1,2,3,4]},run:x=>{let a=x.values||[],prev=null,curr=0,s=[],links=a.map((v,i)=>i<a.length-1?i+1:null);while(curr!==null){let nxt=links[curr];links[curr]=prev;s.push({msg:`Reverse node ${a[curr]}: next becomes ${prev===null?"null":a[prev]}.`,view:a.map((v,i)=>`${v} → ${links[i]===null?"null":a[links[i]]}`).join(" | ")});prev=curr;curr=nxt}return {steps:s,result:`Reversed list: [${a.slice().reverse().join(", ")}].`}}},
+{id:"trees",name:"9. Trees",concept:"DFS recursion and subtree aggregation",cue:"Hierarchical nodes; ask about depth, path, subtree, BST ordering, or level-by-level traversal.",inv:"A recursive tree function solves left and right subtrees, then combines their results at the current node.",cx:"Visit each node once: O(n) time; recursion stack O(h), h=tree height.",java:"int dfs(TreeNode n){ if(n==null)return 0; return 1+Math.max(dfs(n.left),dfs(n.right)); }",sample:{tree:[3,9,20,null,null,15,7]},run:x=>{let a=x.tree||[],s=[];function dfs(i,d){if(i>=a.length||a[i]===null){s.push({msg:`Reach null child at depth ${d} → return 0.`,view:`Call stack depth: ${d}`});return 0}let left=dfs(2*i+1,d+1),right=dfs(2*i+2,d+1),h=1+Math.max(left,right);s.push({msg:`Node ${a[i]}: max(left=${left}, right=${right}) + 1 = ${h}.`,view:`Return height ${h} to parent.`});return h}let max=a.length?dfs(0,1):0;return {steps:s,result:`Maximum depth = ${max}.`}}},
+{id:"heap",name:"10. Heap & Priority Queue",concept:"Maintain the best candidate at the root",cue:"Repeatedly need min/max, streaming kth, Top K, or merge multiple sorted streams.",inv:"Heap property guarantees root is min/max; it does not mean the whole array is sorted.",cx:"peek O(1), offer/poll O(log n), build heap O(n).",java:"PriorityQueue<Integer> minHeap = new PriorityQueue<>(); maxHeap uses Comparator.reverseOrder().",sample:{values:[5,1,9,2,7],k:3},run:x=>{let a=x.values||[],k=Math.max(1,Number(x.k)||3),h=[],s=[],push=v=>{h.push(v);let i=h.length-1;while(i>0){let par=Math.floor((i-1)/2);if(h[par]>=h[i])break;[h[par],h[i]]=[h[i],h[par]];i=par}},pop=()=>{let top=h[0],last=h.pop();if(h.length){h[0]=last;let i=0;while(true){let l=2*i+1,r=l+1,b=i;if(l<h.length&&h[l]>h[b])b=l;if(r<h.length&&h[r]>h[b])b=r;if(b===i)break;[h[i],h[b]]=[h[b],h[i]];i=b}}return top};a.forEach(v=>{push(v);let removed=null;if(h.length>k)removed=pop();s.push({msg:`Offer ${v}${removed!==null?`; heap size > ${k}, remove largest ${removed}`:""}.`,view:`Max-heap array: [${h.join(", ")}] · root/largest = ${h[0]??"—"}`})});return {steps:s,result:`${k} smallest values: [${h.slice().sort((a,b)=>a-b).join(", ")}].`}}},
+{id:"trie",name:"11. Tries",concept:"Prefix tree for shared string prefixes",cue:"Many words share prefixes; need fast prefix lookup, autocomplete, or dictionary search.",inv:"Each edge represents a character; a terminal marker distinguishes a complete word from a prefix.",cx:"Insert/search O(L), where L is word length; space proportional to total stored characters.",java:"Use TrieNode { Map<Character, TrieNode> children; boolean isWord; }.",sample:{words:["car","cat","care"],query:"car"},run:x=>{let root={},s=[];(x.words||[]).forEach(w=>{let n=root,prefix="";for(let c of w){prefix+=c;n=n[c]||(n[c]={});s.push({msg:`Insert '${c}' while traversing word "${w}".`,view:`Current prefix path: ${prefix}`})}n.$=true});let n=root,ok=true;for(let c of String(x.query||"")){if(!n[c]){ok=false;break}n=n[c]}return {steps:s,result:`"${x.query}" ${ok&&n.$?"is a stored word":ok?"is a prefix only":"is not present"}.`}}},
+{id:"intervals",name:"12. Intervals",concept:"Sort by start/end and merge overlapping ranges",cue:"Ranges, meetings, bookings, overlaps, or minimum removals to avoid overlap.",inv:"After sorting by start, compare the next interval with the end of the last merged interval.",cx:"O(n log n) for sorting + O(n) scan; O(n) output space.",java:"Arrays.sort(intervals, Comparator.comparingInt(a -> a[0]));",sample:{intervals:[[1,3],[2,6],[8,10],[9,12]]},run:x=>{let a=(x.intervals||[]).map(v=>v.slice()).sort((p,q)=>p[0]-q[0]),out=[],s=[];a.forEach(v=>{let last=out[out.length-1];if(!last||v[0]>last[1]){out.push(v.slice());s.push({msg:`No overlap → start new interval [${v}].`,view:JSON.stringify(out)})}else{last[1]=Math.max(last[1],v[1]);s.push({msg:`Overlap → extend end to ${last[1]}.`,view:JSON.stringify(out)})}});return {steps:s,result:`Merged intervals: ${JSON.stringify(out)}.`}}},
+{id:"recursion",name:"13. Recursion",concept:"Base case + smaller subproblem + return propagation",cue:"A problem can be expressed using a smaller instance of itself, or naturally follows tree structure.",inv:"Every recursive path must reach a base case; each call owns its parameters and local frame.",cx:"Depends on recurrence; factorial O(n) time and O(n) call-stack space.",java:"Define base case first, then recursive case; trace return values from deepest frame upward.",sample:{n:5},run:x=>{let n=Math.max(0,Math.min(10,Number(x.n)||5)),s=[];function f(k){if(k<=1){s.push({msg:`factorial(${k}) hits base case → return 1.`,view:"Unwind begins."});return 1}let v=k*f(k-1);s.push({msg:`factorial(${k}) = ${k} × factorial(${k-1}) = ${v}.`,view:`Return to frame n=${k}.`});return v}let v=f(n);return {steps:s,result:`${n}! = ${v}.`}}},
+{id:"backtrack",name:"14. Backtracking",concept:"Choose → explore → undo",cue:"Enumerate subsets, combinations, permutations, paths, or assignments under constraints.",inv:"At each decision, make a choice, recurse, then undo so sibling branches start from the same state.",cx:"Often exponential; e.g. subsets O(2ⁿ) outputs, plus copying cost.",java:"path.add(choice); dfs(...); path.remove(path.size()-1);",sample:{values:[1,2,3]},run:x=>{let a=x.values||[],res=[],s=[],path=[];function dfs(i){if(i===a.length){res.push(path.slice());s.push({msg:`Leaf reached → record [${path.join(", ")}].`,view:`Current path: [${path.join(", ")}]`});return}path.push(a[i]);s.push({msg:`Choose ${a[i]}.`,view:`Path = [${path.join(", ")}]`});dfs(i+1);path.pop();s.push({msg:`Undo ${a[i]} (exclude it from this subset).`,view:`Path = [${path.join(", ")}]`});dfs(i+1)}dfs(0);return {steps:s,result:`Subsets (${res.length}): ${JSON.stringify(res)}.`}}},
+{id:"graph",name:"15. Graphs — DFS / BFS",concept:"Traverse vertices with adjacency list + visited set",cue:"Relationships, connectivity, grid regions, shortest path in unweighted graph, or dependencies.",inv:"Mark a node visited when enqueued/pushed to avoid duplicate processing.",cx:"O(V+E) with adjacency list; BFS shortest path in unweighted graph.",java:"List<List<Integer>> graph; boolean[] visited; Queue<Integer> q = new ArrayDeque<>();",sample:{n:6,edges:[[0,1],[0,2],[1,3],[2,4],[4,5]],start:0},run:x=>{let n=Number(x.n)||0,g=Array.from({length:n},()=>[]);(x.edges||[]).forEach(([u,v])=>{if(g[u]&&g[v]){g[u].push(v);g[v].push(u)}});let q=[Number(x.start)||0],vis=new Set(q),s=[],order=[];while(q.length){let u=q.shift();order.push(u);s.push({msg:`Dequeue ${u}; inspect its unvisited neighbors.`,view:`Queue: [${q.join(", ")}] · visited: {${[...vis].join(", ")}}`});for(let v of g[u]||[])if(!vis.has(v)){vis.add(v);q.push(v)}}return {steps:s,result:`BFS order: [${order.join(", ")}].`}}},
+{id:"advgraph",name:"16. Advanced Graph Algorithms",concept:"Disjoint Set Union (Union-Find)",cue:"Dynamic connectivity, detect redundant edge/cycle in an undirected graph, or group components.",inv:"Find returns component representative; union merges roots. Path compression flattens future queries.",cx:"Nearly O(1) amortized per operation: O(α(n)); initialization O(n).",java:"find(x) with parent[x]=find(parent[x]); union by size/rank.",sample:{n:5,edges:[[0,1],[1,2],[3,4],[0,2]]},run:x=>{let n=Number(x.n)||0,p=Array.from({length:n},(_,i)=>i),sz=Array(n).fill(1),s=[],find=a=>{while(p[a]!==a){p[a]=p[p[a]];a=p[a]}return a};(x.edges||[]).forEach(([a,b])=>{let ra=find(a),rb=find(b),cycle=ra===rb;if(!cycle){if(sz[ra]<sz[rb])[ra,rb]=[rb,ra];p[rb]=ra;sz[ra]+=sz[rb]}s.push({msg:cycle?`Edge (${a},${b}) connects an existing component → cycle/redundant edge.`:`Union roots ${ra} and ${rb}.`,view:`parent = [${p.join(", ")}]`})});return {steps:s,result:`Final representatives: [${p.map((_,i)=>find(i)).join(", ")}].`}}},
+{id:"greedy",name:"17. Greedy",concept:"Make a locally optimal choice backed by a correctness argument",cue:"Can a local choice be shown to preserve an optimal solution? Common in intervals, reachability, scheduling.",inv:"For Jump Game, farthest is the maximum reachable index so far; fail if current index exceeds it.",cx:"Jump Game reachability O(n) time, O(1) extra space.",java:"int farthest=0; for(int i=0;i<n;i++){ if(i>farthest)return false; farthest=Math.max(farthest,i+a[i]); }",sample:{jumps:[2,3,1,1,4]},run:x=>{let a=x.jumps||[],far=0,s=[],ok=true;for(let i=0;i<a.length;i++){if(i>far){ok=false;s.push({msg:`Index ${i} is beyond farthest reachable ${far} → cannot proceed.`,view:`farthest=${far}`});break}let old=far;far=Math.max(far,i+a[i]);s.push({msg:`At ${i}, jump=${a[i]}: farthest changes ${old} → ${far}.`,view:a.map((v,j)=>`[${v}${j<=far?" ✓":""}]`).join(" ")})}return {steps:s,result:ok&&far>=a.length-1?"Last index is reachable.":"Last index is not reachable."}}},
+{id:"dp1",name:"18. Dynamic Programming — 1D",concept:"Define state, base cases, transition, evaluation order",cue:"Overlapping subproblems and optimal substructure; result depends on a small set of earlier states.",inv:"dp[i] has one precise meaning; transition enumerates all valid ways to reach state i.",cx:"Climbing Stairs O(n) time; O(n) table or O(1) optimized space.",java:"int prev2=1, prev1=2; update rolling states for i=3..n.",sample:{n:7},run:x=>{let n=Math.max(1,Math.min(20,Number(x.n)||7)),d=[0,1],s=[];for(let i=2;i<=n;i++){d[i]=d[i-1]+d[i-2];s.push({msg:`dp[${i}] = dp[${i-1}] + dp[${i-2}] = ${d[i]}.`,view:`dp = [${d.slice(1).join(", ")}]`})}return {steps:s,result:`Ways to climb ${n} stairs = ${d[n]}.`}}},
+{id:"dp2",name:"19. Dynamic Programming — 2D",concept:"State depends on two dimensions",cue:"Grid paths, two strings, knapsack capacity, or decisions involving two indices/resources.",inv:"dp[i][j] describes a subproblem over prefixes/coordinates; transition comes from valid predecessor states.",cx:"Typical grid DP O(rows×cols) time and space; can often compress to O(cols).",java:"int[][] dp = new int[m][n]; initialize first row/column, then fill row-major.",sample:{grid:[[0,0,0],[0,0,0],[0,0,0]]},run:x=>{let g=x.grid||[],m=g.length,n=(g[0]||[]).length,d=Array.from({length:m},()=>Array(n).fill(0)),s=[];for(let i=0;i<m;i++)for(let j=0;j<n;j++){if(g[i][j]===1)d[i][j]=0;else if(i===0&&j===0)d[i][j]=1;else d[i][j]=(i?d[i-1][j]:0)+(j?d[i][j-1]:0);s.push({msg:`dp[${i}][${j}] = ${d[i][j]} ${g[i][j]===1?"(blocked)":""}`,view:d.map(r=>`[${r.join(", ")}]`).join("\n")})}return {steps:s,result:`Number of paths = ${m&&n?d[m-1][n-1]:0}.`}}},
+{id:"dpadv",name:"20. Advanced Dynamic Programming",concept:"Higher-dimensional or compressed state spaces",cue:"Basic DP works but state includes interval endpoints, tree node states, subset mask, or multiple constraints.",inv:"A bitmask encodes which elements are selected; transitions add one previously unused bit.",cx:"Subset DP commonly O(2ⁿ × n); use only for small n.",java:"int states = 1 << n; dp[mask] stores best value/reachability for selected subset.",sample:{n:3},run:x=>{let n=Math.max(1,Math.min(8,Number(x.n)||3)),N=1<<n,s=[];for(let mask=0;mask<N;mask++){let bits=Array.from({length:n},(_,i)=>i).filter(i=>mask>>i&1);s.push({msg:`mask ${mask.toString(2).padStart(n,"0")} represents subset {${bits.join(", ")}}.`,view:`Visited subset count: ${mask+1}/${N}`})}return {steps:s,result:`Enumerated ${N} subset states for n=${n}.`}}},
+{id:"bits",name:"21. Bit Manipulation",concept:"Use binary operators to test and update bits",cue:"Parity, power of two, set membership in small universe, XOR cancellation, compact state.",inv:"Mask = 1<<i; test n&mask, set n|mask, clear n&~mask; XOR cancels equal pairs.",cx:"Bitwise operations O(1) on fixed-width integers; iterate bits O(number of bits).",java:"Use (x & (1 << i)) != 0; beware Java int is signed 32-bit.",sample:{value:10,bit:2},run:x=>{let v=Number(x.value)||0,b=Math.max(0,Math.min(30,Number(x.bit)||0)),mask=1<<b;return {steps:[{msg:`Convert ${v} to binary: ${v.toString(2)}.`,view:`value = ${v}`},{msg:`Build mask 1<<${b} = ${mask} (${mask.toString(2)}).`,view:`mask = ${mask}`},{msg:`Test: value & mask = ${v&mask}.`,view:`${(v&mask)!==0?"Bit is SET":"Bit is CLEAR"}`},{msg:`Set bit: value | mask = ${v|mask}. Clear bit: value & ~mask = ${v&~mask}.`,view:`set=${v|mask}, clear=${v&~mask}`}],result:`bit ${b} is ${(v&mask)?"set":"clear"}.`}}},
+{id:"math",name:"22. Math & Geometry",concept:"Euclidean algorithm for GCD",cue:"Divisibility, periodicity, common factors, modular arithmetic, coordinate distances.",inv:"gcd(a,b)=gcd(b,a mod b); remainder strictly decreases until zero.",cx:"O(log(min(a,b))) time for GCD.",java:"while (b != 0) { int t=a%b; a=b; b=t; }",sample:{a:48,b:18},run:x=>{let a=Math.abs(Number(x.a)||0),b=Math.abs(Number(x.b)||0),s=[];while(b!==0){let r=a%b;s.push({msg:`${a} = ${Math.floor(a/b)} × ${b} + ${r}; replace (a,b) with (${b},${r}).`,view:`a=${b}, b=${r}`});a=b;b=r}return {steps:s,result:`GCD = ${a}.`}}},
+{id:"strings",name:"23. String Algorithms",concept:"Prefix function / KMP pattern matching",cue:"Find pattern occurrences in text without restarting comparisons from the beginning.",inv:"LPS[i] is the longest proper prefix of pattern[0..i] that is also its suffix.",cx:"KMP builds LPS O(m) and searches O(n), total O(n+m).",java:"Build int[] lps; on mismatch use j=lps[j-1] rather than resetting j=0.",sample:{text:"ababcabcabababd",pattern:"ababd"},run:x=>{let t=String(x.text||""),p=String(x.pattern||""),l=Array(p.length).fill(0),s=[],j=0;if(!p.length)return {steps:[{msg:"Empty pattern matches at every boundary by convention.",view:`Text length = ${t.length}`}],result:`Pattern positions: [${Array.from({length:t.length+1},(_,i)=>i).join(", ")}].`};for(let i=1;i<p.length;){if(p[i]===p[j])l[i++]=++j;else if(j)j=l[j-1];else l[i++]=0;s.push({msg:`LPS build at i=${i-1}: j=${j}.`,view:`LPS = [${l.join(", ")}]`})}let hits=[],i=0;j=0;while(i<t.length){if(t[i]===p[j]){i++;j++;if(j===p.length){hits.push(i-j);s.push({msg:`Match found at index ${i-j}; fallback using LPS.`,view:`matches = [${hits.join(", ")}]`});j=l[j-1]}}else if(j)j=l[j-1];else i++;}return {steps:s,result:`Pattern positions: [${hits.join(", ")}]. LPS: [${l.join(", ")}].`}}},
+{id:"design",name:"24. Design Data Structures",concept:"Combine structures to meet operation requirements",cue:"Prompt specifies multiple operations with tight complexity targets (e.g. getMin O(1), LRU get/put O(1)).",inv:"Store extra information at update time so queries do not need to recompute it.",cx:"MinStack push/pop/top/getMin all O(1) using an auxiliary minimum stack.",java:"ArrayDeque for values + second deque for running minima; update both on push/pop.",sample:{ops:[["push",3],["push",5],["push",2],["getMin"],["pop"],["getMin"]]},run:x=>{let st=[],mins=[],s=[];(x.ops||[]).forEach(op=>{let [k,v]=op;if(k==="push"){st.push(v);mins.push(mins.length?Math.min(v,mins[mins.length-1]):v)}else if(k==="pop"){if(st.length){st.pop();mins.pop()}}let msg=`${JSON.stringify(op)} → stack=[${st.join(", ")}], min=${mins.length?mins[mins.length-1]:"empty"}`;s.push({msg,view:msg})});return {steps:s,result:`Final stack=[${st.join(", ")}], min=${mins.length?mins[mins.length-1]:"empty"}.`}}}
+];
+const $=id=>document.getElementById(id);let activeLab=labs[0],trace=[],stepAt=0,lastResult="—";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function richView(st){
+ const x=window.labInputValue||activeLab.sample, id=activeLab.id, host=$("allLabVisual");host.replaceChildren();
+ const el=(tag,cls,text,parent=host)=>{const n=document.createElement(tag);n.className=cls;if(text!==undefined)n.textContent=String(text);parent.append(n);return n};
+ const line=(title,values,flags=[],labels=[])=>{el("div","rvSection",title);const r=el("div","rvTiles");values.slice(0,100).forEach((v,i)=>{const box=el("div","rvTile "+(flags[i]||""),undefined,r);el("strong","",v===null?"∅":v,box);el("small","",labels[i]??i,box)});return r};
+ const pill=(t)=>el("span","rvPill",t);
+ const txt=st?.view||"";const a=x.values||x.jumps||x.tree;let extraCap="";
+ if(Array.isArray(a)&&!Array.isArray(a[0])){
+  let flags=a.map(()=>""),labels=a.map((_,i)=>i);
+  if(id==="two"){
+   const matches=[...txt.matchAll(/\[(-?\d+(?:\.\d+)?)(?: (L|R))?\]/g)];if(matches.length===a.length)matches.forEach((m,i)=>{if(m[2]){flags[i]=m[2]==="L"?"left":"right";labels[i]=m[2]}});
+   const lIdx=flags.indexOf("left"),rIdx=flags.indexOf("right");
+   if(lIdx>=0&&rIdx>=0)extraCap=`left index ${lIdx} · right index ${rIdx}  |  `;
+   pill("Target = "+x.target);
+  }else if(id==="binary"){
+   const matches=[...txt.matchAll(/\[(-?\d+(?:\.\d+)?)(?: (M|×))?\]/g)];if(matches.length===a.length)matches.forEach((m,i)=>{if(m[2]==="M")flags[i]="focus";else if(m[2]==="×")flags[i]="muted"});pill("Target = "+x.target);
+  }else if(id==="stack"){
+   const m=txt.match(/after push \[([^\]]*)\]/);const vals=m?m[1].split(",").map(v=>Number(v.trim())):[];const used=new Set();for(let j=vals.length-1;j>=0;j--){for(let i=a.length-1;i>=0;i--)if(!used.has(i)&&a[i]===vals[j]){flags[i]="focus";used.add(i);break}}
+  }else if(stepAt>0){flags[Math.min(stepAt-1,a.length-1)]="focus"}
+  line("ARRAY",a,flags,labels);
+  if(id==="stack"){
+   const m=txt.match(/after push \[([^\]]*)\]/),v=m?m[1].split(",").map(t=>t.trim()).filter(Boolean):[];
+   line("MONOTONIC STACK",v,v.map((_,i)=>i===v.length-1?"focus":""),v.map((_,i)=>i===v.length-1?"TOP":""));
+   const result=(window.labResultValue||"").match(/Next greater: \[([^\]]*)\]/);if(result){const answers=result[1].split(",").map(t=>t.trim());line("NEXT GREATER",a.map((_,i)=>stepAt===trace.length?answers[i]:(i<stepAt&&answers[i]!=="none"?answers[i]:"?")),[],a.map((_,i)=>i))}
+  }
+  if(id==="prefix"){const m=txt.match(/prefix = \[([^\]]*)\]/);if(m)line("PREFIX SUM",m[1].split(",").map(t=>t.trim()))}
+  if(id==="heap")pill("K = "+x.k);
+ }else if(Array.isArray(x.grid)){
+  el("div","rvSection","DP GRID");const grid=el("div","rvMatrix");x.grid.slice(0,15).forEach((row,i)=>{const r=el("div","rvTiles",undefined,grid);row.slice(0,15).forEach((v,j)=>{const cell=el("div","rvTile "+(v===1?"muted":stepAt>i*row.length+j?"done":""),undefined,r);el("strong","",v===1?"■":v,cell);el("small","",`${i},${j}`,cell)})});
+ }else if(Array.isArray(x.intervals))line("INTERVALS",x.intervals.map(v=>`${v[0]}–${v[1]}`),x.intervals.map((_,i)=>i===stepAt-1?"focus":""));
+ else if(Array.isArray(x.edges)){line("EDGES",x.edges.map(v=>v.join("→")),x.edges.map((_,i)=>i===stepAt-1?"focus":""));line("NODES",Array.from({length:Math.min(50,x.n)},(_,i)=>i))}
+ else if(typeof x.text==="string"){line("STRING",[...x.text],[...x.text].map((_,i)=>i===stepAt-1?"focus":""));if(x.pattern)line("PATTERN",[...x.pattern])}
+ else if(Array.isArray(x.words)){line("WORDS",x.words);line("QUERY",[...x.query])}
+ else if(Array.isArray(x.ops)){line("OPERATIONS",x.ops.map(o=>o.join(" ")),x.ops.map((_,i)=>i===stepAt-1?"focus":""))}
+ else if(x.n!==undefined){line("STEPS",Array.from({length:Math.min(trace.length,40)},(_,i)=>i+1),Array.from({length:Math.min(trace.length,40)},(_,i)=>i<stepAt?"done":""));pill("n = "+x.n)}
+ else if(x.a!==undefined){line("EUCLIDEAN GCD",[x.a,x.b],["left","right"],["A","B"])}
+ if(id==="bits"&&x.value!==undefined){
+  const v=Number(x.value)||0,b=Math.max(0,Math.min(7,Number(x.bit)||0));
+  const bits=v.toString(2).padStart(8,"0").split("");
+  const flags=bits.map((_,i)=>i===(7-b)?"focus":"");
+  const labels=bits.map((_,i)=>`bit ${7-i}`);
+  host.replaceChildren();
+  pill(`value = ${v} · target bit = ${b}`);
+  line("8-BIT BINARY",bits,flags,labels);
+ }else if(id==="dpadv"&&x.n!==undefined&&stepAt>0){
+  const n=Math.max(1,Math.min(8,Number(x.n)||3)),mask=stepAt-1;
+  const bits=mask.toString(2).padStart(n,"0").split("");
+  const flags=bits.map(b=>b==="1"?"done":"");
+  const labels=bits.map((_,i)=>`i=${n-1-i}`);
+  host.replaceChildren();
+  pill(`mask = ${mask} / ${(1<<n)-1}`);
+  line("BITMASK (1 = chọn)",bits,flags,labels);
+  const chosen=Array.from({length:n},(_,i)=>i).filter(i=>mask>>i&1);
+  line("SUBSET ĐÃ CHỌN",chosen.length?chosen:["∅"],chosen.map(()=>"focus"));
+ }else if(id==="recursion"&&x.n!==undefined&&stepAt>0){
+  const n=Math.max(0,Math.min(10,Number(x.n)||5));
+  const msg=st?.msg||"";
+  host.replaceChildren();
+  pill(`factorial(${n})`);
+  line("CALL STACK",Array.from({length:Math.min(trace.length,40)},(_,i)=>i+1),Array.from({length:Math.min(trace.length,40)},(_,i)=>i<stepAt?"focus":""));
+ }else if(id==="trees"&&Array.isArray(x.tree)){
+  host.replaceChildren();
+  el("div","rvSection","TREE (LEVEL ORDER)");
+  const tArr=x.tree;let idx=0,lvl=0;
+  while(idx<tArr.length&&lvl<5){
+   const count=1<<lvl,slice=tArr.slice(idx,idx+count);
+   const r=el("div","rvTiles");
+   slice.forEach((val,j)=>{
+    const realIdx=idx+j;
+    const isHit=st?.msg?.includes(`Node ${val}:`);
+    const box=el("div","rvTile "+(val===null?"muted":isHit?"focus":""),undefined,r);
+    el("strong","",val===null?"∅":val,box);
+    el("small","",`L${lvl}`,box);
+   });
+   idx+=count;lvl++;
+  }
+ }else if(id==="graph"&&Array.isArray(x.edges)){
+  const qMatch=(st?.view||"").match(/Queue: \[([^\]]*)\]/);
+  const vMatch=(st?.view||"").match(/visited: \{([^}]*)\}/);
+  const qArr=qMatch&&qMatch[1].trim()?qMatch[1].split(",").map(s=>s.trim()):[];
+  const vSet=new Set(vMatch&&vMatch[1].trim()?vMatch[1].split(",").map(s=>s.trim()):[]);
+  host.replaceChildren();
+  pill(`Start = ${x.start??0}`);
+  const nodes=Array.from({length:Math.min(50,x.n)},(_,i)=>i);
+  line("NODES (xanh lá = visited)",nodes,nodes.map(n=>vSet.has(String(n))?"done":""));
+  line("BFS QUEUE",qArr.length?qArr:["empty"],qArr.map((_,i)=>i===0?"focus":""),qArr.map((_,i)=>i===0?"FRONT":""));
+ }
+ if(!host.querySelector(".rvTiles"))line("STEP",[stepAt],["focus"],["CURRENT"]);
+ el("div","rvStepCaption",stepAt?`${extraCap}Bước ${stepAt} / ${trace.length}`:"Sẵn sàng · Nhấn Next step");
+}
+function renderLab(){const st=trace[stepAt-1];$("allLabTitle").textContent=activeLab.name;$("allLabDesc").textContent=activeLab.concept;$("allLabConcept").textContent=activeLab.concept;$("allLabCue").textContent="Recognition: "+activeLab.cue;
+const invVi={
+arrays:"Set/Map lưu lại toàn bộ phần tử đã duyệt để kiểm tra nhanh mà không cần quét lại.",
+two:"Tổng nhỏ thì tăng left, tổng lớn thì giảm right — mỗi bước loại bỏ các cặp không thể thỏa.",
+window:"Mở rộng right; khi vi phạm tính duy nhất thì thu hẹp left. Chỉ cập nhật đáp án khi cửa sổ hợp lệ.",
+prefix:"prefix[i] lưu tổng các phần tử trước i; sum(l, r) = prefix[r+1] - prefix[l].",
+stack:"Monotonic stack giữ các index chưa tìm được kết quả; giá trị lớn hơn hiện tại sẽ giải quyết các phần tử nhỏ hơn ở đỉnh stack.",
+binary:"Duy trì đoạn tìm kiếm luôn chứa đáp án; mỗi bước loại bỏ một nửa không gian tìm kiếm.",
+sorting:"Partition đưa pivot về đúng vị trí cuối cùng; bên trái <= pivot và bên phải >= pivot.",
+list:"Khi đảo chiều, prev là phần đã đảo xong, curr là phần còn lại. Luôn lưu next trước khi đổi liên kết.",
+trees:"Hàm đệ quy giải bài toán con ở cây con trái và phải, rồi kết hợp kết quả tại node hiện tại.",
+heap:"Tính chất heap đảm bảo gốc luôn là min/max; cả mảng không nhất thiết phải được sắp xếp.",
+trie:"Mỗi cạnh là một ký tự; đánh dấu kết thúc từ giúp phân biệt từ hoàn chỉnh với tiền tố (prefix).",
+intervals:"Sau khi sort theo start, so sánh interval tiếp theo với end của interval vừa gộp gần nhất.",
+recursion:"Mọi nhánh đệ quy phải chạm base case; mỗi lời gọi có bộ tham số và stack frame riêng.",
+backtrack:"Tại mỗi quyết định: chọn → đệ quy khám phá → hoàn tác (undo) để nhánh anh em bắt đầu từ cùng trạng thái.",
+graph:"Đánh dấu node đã visited ngay khi đưa vào queue/stack để tránh xử lý lặp lại.",
+advgraph:"Find trả về đại diện tập hợp; union gộp hai gốc. Nén đường đi (path compression) giúp truy vấn sau cực nhanh.",
+greedy:"Trong Jump Game, farthest là index xa nhất có thể vươn tới; thất bại nếu index hiện tại vượt quá farthest.",
+dp1:"dp[i] có một ý nghĩa duy nhất; công thức chuyển trạng thái liệt kê mọi cách hợp lệ để đến trạng thái i.",
+dp2:"dp[i][j] mô tả bài toán con trên prefix hoặc tọa độ; giá trị tính từ các trạng thái trước hợp lệ.",
+dpadv:"Bitmask mã hóa các phần tử đã chọn (bit 1 = chọn); mỗi bước chuyển trạng thái thêm một bit chưa dùng.",
+bits:"Mask = 1<<i; kiểm tra n&mask, bật bit n|mask, tắt bit n&~mask; XOR triệt tiêu các cặp giống nhau.",
+math:"gcd(a, b) = gcd(b, a mod b); phần dư giảm dần cho đến khi bằng 0.",
+strings:"LPS[i] là độ dài tiền tố thực sự dài nhất của pattern[0..i] cũng là hậu tố của nó.",
+design:"Lưu thêm thông tin phụ ngay lúc cập nhật để các truy vấn không phải tính toán lại."
+};
+$("allLabInvariant").textContent=activeLab.inv+(invVi[activeLab.id]?" — "+invVi[activeLab.id]:"");$("allLabComplexity").textContent="Complexity: "+activeLab.cx;$("allLabJava").textContent=activeLab.java;$("allLabStepLabel").textContent=`Step ${stepAt} / ${trace.length}`;$("allLabTrace").textContent=st?st.msg:"Nhấn Next step để bắt đầu trace.";richView(st);$("allLabResult").textContent=lastResult;$("allLabNext").disabled=stepAt>=trace.length;$("allLabPrev").disabled=stepAt<=0}
+  const fieldHost=$("allLabFields"),advanced=$("allLabAdvanced"),error=$("allLabError");
+  function fieldLabel(k){return ({values:"Array",target:"Target",text:"String",left:"Range: left",right:"Range: right",n:"N / Size",k:"K",start:"Start node",edges:"Edges",intervals:"Intervals",grid:"Grid",tree:"Tree",words:"Words",query:"Query string",pattern:"Pattern",jumps:"Jumps",ops:"Operations"})[k]||k.replace(/([A-Z])/g," $1")}
+  function fieldFormat(v){if(Array.isArray(v))return Array.isArray(v[0])?"Ví dụ: "+JSON.stringify(v):"Ví dụ: "+v.map(x=>x===null?"null":x).join(", ");if(typeof v==="number")return "Số nguyên, ví dụ: "+v;return "Ví dụ: "+String(v)}
+  function makeFields(sample){fieldHost.innerHTML="";const grid=document.createElement("div");grid.className="labFields";for(const [key,value] of Object.entries(sample)){const label=document.createElement("label");label.className="labField";label.textContent=fieldLabel(key);const input=document.createElement(Array.isArray(value)?"textarea":"input");input.dataset.key=key;input.dataset.kind=Array.isArray(value)?"array":typeof value;input.value=Array.isArray(value)?(Array.isArray(value[0])?JSON.stringify(value):value.map(x=>x===null?"null":x).join(", ")):value;if(typeof value==="number"){input.type="number";input.step="1"}input.rows=Array.isArray(value[0])?3:2;const hint=document.createElement("small");hint.textContent=fieldFormat(value);label.append(input,hint);grid.append(label)}fieldHost.append(grid)}
+  function readFields(){const obj={};for(const el of fieldHost.querySelectorAll("[data-key]")){let v=el.value.trim(),key=el.dataset.key;if(el.dataset.kind==="number"){if(!v||!Number.isSafeInteger(Number(v)))throw Error(key+": cần số nguyên hợp lệ.");obj[key]=Number(v)}else if(el.dataset.kind==="array"){let a;if(v.startsWith("[")){try{a=JSON.parse(v)}catch{throw Error(key+": mảng JSON không hợp lệ.")}}else{a=v?v.split(",").map(x=>{let z=x.trim();return z==="null"?null:/^-?\d+(\.\d+)?$/.test(z)?Number(z):z}):[]}if(!Array.isArray(a))throw Error(key+": cần một mảng.");obj[key]=a}else obj[key]=v}return obj}
+  function validate(x){const sample=activeLab.sample;for(const [k,v] of Object.entries(sample)){if(!(k in x))throw Error("Thiếu trường "+k);if(Array.isArray(v)&&!Array.isArray(x[k]))throw Error(k+" phải là mảng.");if(typeof v==="number"&&!Number.isSafeInteger(x[k]))throw Error(k+" phải là số nguyên.")}if(x.values&&(!x.values.every(Number.isFinite)||x.values.length>100))throw Error("Array phải gồm tối đa 100 số hợp lệ.");if(x.left!==undefined&&(x.left<0||x.right<x.left||x.right>=x.values.length))throw Error("Range phải thỏa 0 ≤ left ≤ right < độ dài Array.");if(["two","binary"].includes(activeLab.id)&&x.values.some((v,i)=>i&&v<x.values[i-1]))throw Error("Array phải được sắp xếp tăng dần.");if(x.n!==undefined&&(x.n<0||x.n>100))throw Error("N phải trong khoảng 0–100.");if(x.edges&&(!x.edges.every(e=>Array.isArray(e)&&e.length===2&&e.every(v=>Number.isInteger(v)&&v>=0&&v<x.n))))throw Error("Edges phải là các cặp node trong [0, N-1].");return x}
+  function runLab(){try{const x=validate(advanced.open?JSON.parse($("allLabInput").value):readFields());const out=activeLab.run(x);window.labInputValue=x;window.labResultValue=out.result;trace=out.steps||[];stepAt=0;lastResult=out.result||"Completed.";error.textContent="";if(!advanced.open)$("allLabInput").value=JSON.stringify(x,null,2);renderLab()}catch(e){error.textContent="Input không hợp lệ: "+e.message;trace=[];stepAt=0;lastResult="—";renderLab()}}
+  function selectLab(id){document.querySelectorAll("#unifiedTabs button").forEach(b=>b.classList.toggle("active",b.dataset.lab===id));activeLab=labs.find(x=>x.id===id)||labs[0];makeFields(activeLab.sample);$("allLabInput").value=JSON.stringify(activeLab.sample,null,2);advanced.open=false;runLab()}
+const sel=$("allLabTopic");labs.forEach(l=>{let o=document.createElement("option");o.value=l.id;o.textContent=l.name;sel.appendChild(o)});sel.addEventListener("change",()=>selectLab(sel.value));document.getElementById("unifiedTabs").addEventListener("click",e=>{const b=e.target.closest("[data-lab]");if(!b)return;if(b.dataset.lab==="all"){sel.focus();return}sel.value=b.dataset.lab;selectLab(b.dataset.lab)});
+$("allLabRun").onclick=runLab;$("allLabReset").onclick=()=>selectLab(activeLab.id);
+$("allLabNext").onclick=()=>{if(stepAt<trace.length)stepAt++;renderLab()};
+$("allLabPrev").onclick=()=>{if(stepAt>0)stepAt--;renderLab()};
+$("allLabAll").onclick=()=>{stepAt=trace.length;renderLab()};
+sel.value="two";selectLab("two");
+})();
+
+</script>
+</body></html>
